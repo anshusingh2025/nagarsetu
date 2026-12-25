@@ -1,0 +1,455 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu | Admin User Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #25243a;
+    background:
+        linear-gradient(120deg, rgba(31,25,60,.68), rgba(39,58,72,.48)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.page {
+    width: min(1450px, 94%);
+    margin: auto;
+    padding: 30px 0 55px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 19px 25px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 20px;
+    background: rgba(255,255,255,.17);
+    backdrop-filter: blur(18px);
+    color: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,.13);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.logo span {
+    color: #a8ffda;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.19);
+    border: 1px solid rgba(255,255,255,.3);
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,.35);
+}
+
+.heading {
+    margin: 38px 0 25px;
+    color: white;
+}
+
+.heading h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+}
+
+.heading p {
+    margin-top: 8px;
+    color: #f0ecff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.76);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .emoji {
+    font-size: 30px;
+}
+
+.stat-card h3 {
+    margin-top: 12px;
+    color: #68647d;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin-top: 5px;
+    font-size: 32px;
+    color: #28243d;
+}
+
+.total { border-bottom: 5px solid #9b83ff; }
+.active { border-bottom: 5px solid #27b98b; }
+.inactive { border-bottom: 5px solid #ff8b9d; }
+
+.panel {
+    padding: 26px;
+    border-radius: 24px;
+    background: rgba(255,255,255,.83);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 15px 45px rgba(0,0,0,.15);
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded9ed;
+    border-radius: 12px;
+    background: rgba(255,255,255,.9);
+    outline: none;
+    font-family: inherit;
+    color: #39334e;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #9278ed;
+    box-shadow: 0 0 0 3px rgba(146,120,237,.13);
+}
+
+.search-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg,#8468e9,#b47bea);
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #eeeafd;
+}
+
+th {
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #62518d;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eeeaf4;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f8f6ff;
+}
+
+.username {
+    font-weight: 700;
+    color: #55418e;
+}
+
+.email {
+    color: #77728b;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.active {
+    color: #087c59;
+    background: #d9f8eb;
+    border: none;
+}
+
+.status.inactive {
+    color: #bd425b;
+    background: #ffe1e7;
+    border: none;
+}
+
+.empty {
+    padding: 35px;
+    text-align: center;
+    color: #77728b;
+}
+
+@media(max-width: 900px) {
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+    <nav class="navbar">
+        <div class="logo">🏙️ Nagar<span>Setu</span></div>
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </nav>
+
+    <div class="heading">
+        <h1>👥 Admin User Management</h1>
+        <p>Manage registered users and explore their location details.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card total">
+            <div class="emoji">👥</div>
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card active">
+            <div class="emoji">✅</div>
+            <h3>Active Users</h3>
+            <h2>{{ active_users }}</h2>
+        </div>
+
+        <div class="stat-card inactive">
+            <div class="emoji">⏸️</div>
+            <h3>Inactive Users</h3>
+            <h2>{{ inactive_users }}</h2>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h2>🔍 Search & Filter Users</h2>
+
+        <form method="GET" class="filters">
+            <input type="text" name="q"
+                   value="{{ search }}"
+                   placeholder="Search username, email, mobile...">
+
+            <select name="state">
+                <option value="">All States</option>
+                {% for item in states %}
+                <option value="{{ item }}"
+                {% if selected_state == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="district">
+                <option value="">All Districts</option>
+                {% for item in districts %}
+                <option value="{{ item }}"
+                {% if selected_district == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="status">
+                <option value="">All Status</option>
+                <option value="active"
+                {% if selected_status == 'active' %}selected{% endif %}>
+                    Active
+                </option>
+                <option value="inactive"
+                {% if selected_status == 'inactive' %}selected{% endif %}>
+                    Inactive
+                </option>
+            </select>
+
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>State</th>
+                        <th>District</th>
+                        <th>City</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in user_rows %}
+                    <tr>
+                        <td class="username">
+                            {{ item.user.username }}
+                        </td>
+
+                        <td class="email">
+                            {{ item.user.email|default:"Not provided" }}
+                        </td>
+
+                        <td>
+                            {% if item.profile %}
+                                {{ item.profile.mobile|default:"—" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.profile %}
+                                {{ item.profile.state|default:"—" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.profile %}
+                                {{ item.profile.district|default:"—" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.profile %}
+                                {{ item.profile.city|default:"—" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.user.is_active %}
+                                <span class="status active">Active</span>
+                            {% else %}
+                                <span class="status inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+    <form method="POST"
+          action="{% url 'toggle_user_status' item.user.pk %}">
+        {% csrf_token %}
+
+        {% if item.user.is_active %}
+            <button type="submit" class="search-btn">
+                Deactivate
+            </button>
+        {% else %}
+            <button type="submit" class="search-btn">
+                Activate
+            </button>
+        {% endif %}
+    </form>
+</td>
+
+                        <td>{{ item.user.date_joined|date:"d M Y" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No users found.
+                        </td>
+                    </tr>
+
+
+                    {% endfor %}
+
+
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,456 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthcare | NagarSetu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #102f27, #28644c, #a2c9a9);
+    color: white;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #a7f3c5;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #b7ffd2;
+}
+
+.back-btn {
+    border: 1px solid rgba(255,255,255,.5);
+    padding: 9px 18px;
+    border-radius: 25px;
+}
+
+/* HERO */
+.hero {
+    margin: 35px 7%;
+    min-height: 390px;
+    border-radius: 25px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+
+    background:
+    linear-gradient(90deg, rgba(10,40,29,.94), rgba(10,40,29,.35)),
+    url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1500&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(130,255,185,.18);
+    border: 1px solid rgba(160,255,195,.5);
+    color: #baffd1;
+    padding: 8px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #9df5bd;
+}
+
+.hero p {
+    color: #e4f4e9;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* MAIN */
+.container {
+    padding: 15px 7% 60px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #e0f3e6;
+    font-size: 13px;
+}
+
+/* SEARCH */
+.search-box {
+    max-width: 550px;
+    margin: 0 auto 35px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: 30px;
+    outline: none;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.16);
+    backdrop-filter: blur(15px);
+    color: white;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #e4f4e9;
+}
+
+/* CARDS */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    padding: 25px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.28);
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.13);
+    transition: .35s;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    background: rgba(255,255,255,.24);
+    border-color: #aaffc7;
+    box-shadow: 0 15px 35px rgba(0,0,0,.22);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 17px;
+    font-size: 29px;
+
+    background: rgba(164,255,194,.18);
+    border: 1px solid rgba(164,255,194,.4);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #e5f3e9;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.service-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 19px;
+    border-radius: 25px;
+
+    background: linear-gradient(135deg, #b5f5c8, #78d9a1);
+    color: #153d2b;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.service-btn:hover {
+    background: #ffffff;
+    transform: scale(1.04);
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #e5f3e9;
+}
+
+/* INFORMATION */
+.info-box {
+    margin-top: 45px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    text-align: center;
+}
+
+.info-box h3 {
+    color: #baffd1;
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    color: #e5f3e9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(0,0,0,.18);
+    color: #e0f3e6;
+    font-size: 12px;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+    .navbar {
+        padding: 16px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .hero {
+        margin: 20px 5%;
+        padding: 30px 22px;
+        min-height: 330px;
+    }
+
+    .container {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'logout' %}" class="back-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="tag">💚 HEALTHY INDIA • HEALTHY COMMUNITY</span>
+
+        <h1>
+            Healthcare Services<br>
+            <span>For Everyone.</span>
+        </h1>
+
+        <p>
+            Find useful healthcare resources, hospital information,
+            online consultation and government health services
+            from one convenient place.
+        </p>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Explore Healthcare Services</h2>
+        <p>Discover healthcare resources and official health portals.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input
+            type="text"
+            id="serviceSearch"
+            placeholder="🔍 Search hospital, blood bank, ambulance..."
+        >
+    </div>
+
+    <!-- CARDS -->
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <h3>Hospital Information</h3>
+            <p>Explore hospital information and online appointment resources.</p>
+            <a href="https://ors.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚑</div>
+            <h3>Ambulance & Emergency</h3>
+            <p>Find emergency service information. For urgent help, contact local emergency services.</p>
+            <a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Emergency Info ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🩸</div>
+            <h3>Blood Bank</h3>
+            <p>Explore blood bank information and blood availability resources.</p>
+            <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👨‍⚕️</div>
+            <h3>Online Doctor Consultation</h3>
+            <p>Access the official government telemedicine consultation platform.</p>
+            <a href="https://esanjeevani.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Consult Online ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💚</div>
+            <h3>Health Schemes</h3>
+            <p>Explore information about government health programmes and schemes.</p>
+            <a href="https://nha.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🪪</div>
+            <h3>ABHA Health ID</h3>
+            <p>Learn about the Ayushman Bharat Health Account and digital health services.</p>
+            <a href="https://abha.abdm.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏨</div>
+            <h3>Government Health Portal</h3>
+            <p>Find public health information and resources from the National Health Mission.</p>
+            <a href="https://nhm.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+        No matching services found. Try another keyword.
+    </div>
+
+    <!-- INFORMATION -->
+    <div class="info-box">
+        <h3>💚 Health Information</h3>
+        <p>
+            NagarSetu provides links to external healthcare resources
+            for information and convenience. Medical advice, treatment
+            and emergency assistance should be obtained from qualified
+            healthcare professionals and appropriate services.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 NagarSetu | Healthcare for Every Citizen 💚
+</footer>
+
+<!-- SEARCH JAVASCRIPT -->
+<script>
+const searchInput = document.getElementById("serviceSearch");
+const cards = document.querySelectorAll(".service-card");
+const noResult = document.getElementById("noResult");
+
+searchInput.addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+
+        const cardText = card.innerText.toLowerCase();
+
+        if (cardText.includes(searchValue)) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    noResult.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+});
+</script>
+
+</body>
+</html>

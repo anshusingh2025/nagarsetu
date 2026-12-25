@@ -1,0 +1,347 @@
+
+
+<style>
+body {
+    background: #25282d;
+}
+
+.audit-wrapper {
+    min-height: 100vh;
+    padding: 35px 20px;
+    background:
+        linear-gradient(rgba(20,23,28,.78), rgba(20,23,28,.88)),
+        url('/static/images/security-bg.png') center/cover fixed;
+}
+
+.audit-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.audit-heading {
+    color: #f1f1f1;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.audit-subtitle {
+    color: #c3c7ce;
+    margin-bottom: 25px;
+}
+
+.audit-card {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+.audit-stat {
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.audit-label {
+    color: #d0d3d8;
+    font-size: 14px;
+}
+
+.audit-input {
+    width: 100%;
+    padding: 11px;
+    border-radius: 9px;
+    border: 1px solid #777;
+    background: rgba(255,255,255,.12);
+    color: white;
+    margin-bottom: 12px;
+}
+
+.audit-input option {
+    color: #222;
+}
+
+.audit-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    background: #aeb6c2;
+    color: #202329;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+.audit-table th {
+    background: rgba(255,255,255,.15);
+    color: #f2f2f2;
+    padding: 13px;
+    text-align: left;
+}
+
+.audit-table td {
+    padding: 13px;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+    color: #e0e3e8;
+    vertical-align: top;
+}
+
+.audit-table tr:hover {
+    background: rgba(255,255,255,.07);
+}
+
+.audit-action {
+    color: #e6d5a8;
+    font-weight: 600;
+}
+
+.audit-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 22px;
+    color: white;
+}
+
+.audit-pagination a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.audit-empty {
+    text-align: center;
+    color: #ddd;
+    padding: 25px;
+}
+
+@media(max-width: 700px) {
+    .audit-table {
+        min-width: 850px;
+    }
+
+    .audit-table-wrap {
+        overflow-x: auto;
+    }
+}
+
+.audit-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.audit-stats-grid .audit-card {
+    margin-bottom: 0;
+    transition: 0.3s ease;
+}
+
+.audit-stats-grid .audit-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,.16);
+}
+</style>
+
+<div class="audit-wrapper">
+<div class="audit-container">
+
+    <h1 class="audit-heading">🛡️ Security Audit Logs</h1>
+    <p class="audit-subtitle">
+        Monitor important activities and administrative actions in NagarSetu.
+    </p>
+
+    <div class="audit-card">
+        <div class="audit-label">Total Recorded Activities</div>
+        <div class="audit-card">
+    <div class="audit-label">Total Admin Actions</div>
+    <div class="audit-stats-grid">
+    <div class="audit-stat">{{ total_admin_actions }}</div>
+</div>
+
+<div class="audit-card">
+    <div class="audit-label">User Status Changes</div>
+    <div class="audit-stat">{{ user_status_changes }}</div>
+</div>
+
+<div class="audit-card">
+    <div class="audit-label">Complaint Status Changes</div>
+    <div class="audit-stat">{{ complaint_status_changes }}</div>
+</div>
+        <div class="audit-stat">{{ total_logs }}</div>
+    </div>
+
+    <div class="audit-card">
+        <h3 style="color:white; margin-bottom:18px;">
+            Search & Filter Logs
+        </h3>
+
+        <form method="GET">
+            <input
+                type="text"
+                name="q"
+                class="audit-input"
+                placeholder="Search username, action or description..."
+                value="{{ search }}"
+            >
+
+            <select name="action" class="audit-input">
+                <option value="">All Actions</option>
+                {% for item in action_types %}
+                    <option value="{{ item }}"
+                        {% if selected_action == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label style="color:white;">Start Date</label>
+            <input
+                type="date"
+                name="start_date"
+                class="audit-input"
+                value="{{ start_date }}"
+            >
+
+            <label style="color:white;">End Date</label>
+            <input
+                type="date"
+                name="end_date"
+                class="audit-input"
+                value="{{ end_date }}"
+            >
+
+            <button type="submit" class="audit-btn">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'admin_security_audit_logs' %}"
+               style="color:white; margin-left:12px;">
+                Clear Filters
+            </a>
+        </form>
+    </div>
+
+    <div class="audit-card">
+    <h3 style="color:white;">📊 Action-wise Activity Analytics</h3>
+
+    <canvas id="auditChart"></canvas>
+</div>
+
+    <div class="audit-card">
+        <h3 style="color:white; margin-bottom:18px;">
+            Activity History
+        </h3>
+
+        <div class="audit-table-wrap">
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Username</th>
+                    <th>Action</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.created_at|date:"d M Y, h:i A" }}</td>
+                    <td>
+                        {% if log.user %}
+                            {{ log.user.username }}
+                        {% else %}
+                            Deleted User
+                        {% endif %}
+                    </td>
+                    <td class="audit-action">{{ log.action }}</td>
+                    <td>{{ log.description }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="audit-empty">
+                        No audit logs found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+
+        {% if logs.has_other_pages %}
+        <div class="audit-pagination">
+
+            {% if logs.has_previous %}
+                <a href="?q={{ search|urlencode }}&action={{ selected_action|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ logs.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>Page {{ logs.number }} of {{ logs.paginator.num_pages }}</span>
+
+            {% if logs.has_next %}
+                <a href="?q={{ search|urlencode }}&action={{ selected_action|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ logs.next_page_number }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const auditData = {{ audit_chart_data|safe }};
+
+const labels = auditData.map(item => item.action);
+const values = auditData.map(item => item.total);
+
+const ctx = document.getElementById('auditChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values,
+            backgroundColor: [
+                '#64748b',
+                '#94a3b8',
+                '#cbd5e1',
+                '#a78bfa',
+                '#38bdf8',
+                '#34d399'
+            ],
+            borderColor: '#ffffff',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

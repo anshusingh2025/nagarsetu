@@ -1,0 +1,276 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Attendance History | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 30px;
+    color: #fff;
+    background:
+        linear-gradient(rgba(20, 20, 35, .72), rgba(20, 20, 35, .82)),
+        url("{% static 'images/images2-bg.png' %}") center/cover fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.navbar {
+    padding: 18px 24px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.25);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.navbar a, .btn {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg,#9b6bdb,#5578df);
+    padding: 11px 18px;
+    border-radius: 10px;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.heading {
+    margin: 25px 0;
+}
+
+.heading h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.glass {
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.18);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 18px;
+}
+
+.stat h2 {
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: end;
+}
+
+.field {
+    flex: 1;
+    min-width: 170px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.9);
+    color: #29243b;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+}
+
+th {
+    color: #e4d3ff;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: .8;
+}
+
+@media(max-width:600px) {
+    body { padding: 14px; }
+    .heading h1 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <nav class="navbar">
+        <h2>🏙️ NagarSetu</h2>
+        <a href="{% url 'admin_staff_attendance' %}">← Attendance Management</a>
+    </nav>
+
+    <div class="heading">
+        <h1>📅 Staff Attendance History</h1>
+        <p>View and filter department staff attendance records.</p>
+    </div>
+
+    <div class="stats">
+        <div class="glass stat">
+            <p>📋 Total Records</p>
+            <h2>{{ total_records }}</h2>
+        </div>
+        <div class="glass stat">
+            <p>✅ Present</p>
+            <h2>{{ present }}</h2>
+        </div>
+        <div class="glass stat">
+            <p>❌ Absent</p>
+            <h2>{{ absent }}</h2>
+        </div>
+        <div class="glass stat">
+            <p>🌴 On Leave</p>
+            <h2>{{ on_leave }}</h2>
+        </div>
+    </div>
+
+    <section class="glass">
+        <h2 style="margin-bottom:20px;">🔍 Filter Attendance</h2>
+
+        <form method="GET" class="filter-form">
+
+            <div class="field">
+                <label>Select Staff</label>
+                <select name="staff">
+                    <option value="">All Staff</option>
+                    {% for staff in staff_members %}
+                    <option value="{{ staff.id }}"
+                        {% if selected_staff == staff.id|stringformat:"s" %}selected{% endif %}>
+                        {{ staff.user.username }} — {{ staff.department.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label>From Date</label>
+                <input type="date" name="start_date"
+                       value="{{ start_date|date:'Y-m-d' }}">
+            </div>
+
+            <div class="field">
+                <label>To Date</label>
+                <input type="date" name="end_date"
+                       value="{{ end_date|date:'Y-m-d' }}">
+            </div>
+
+            <button class="btn" type="submit">Apply Filter</button>
+            <a class="btn" href="{% url 'admin_staff_attendance_history' %}">Reset</a>
+            <a class="btn"
+   href="{% url 'export_staff_attendance_excel' %}?staff={{ selected_staff|default:'' }}&start_date={{ start_date|date:'Y-m-d' }}&end_date={{ end_date|date:'Y-m-d' }}">
+    📥 Download Excel
+</a>
+
+<a class="btn"
+   href="{% url 'export_staff_attendance_pdf' %}?staff={{ selected_staff|default:'' }}&start_date={{ start_date|date:'Y-m-d' }}&end_date={{ end_date|date:'Y-m-d' }}">
+    📄 Download PDF
+</a>
+
+        </form>
+    </section>
+
+
+    <section class="glass">
+        <h2 style="margin-bottom:20px;">📋 Attendance Records</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Staff Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in attendance_records %}
+                    <tr>
+                        <td>{{ record.staff.user.username }}</td>
+                        <td>{{ record.staff.department.name }}</td>
+                        <td>{{ record.date|date:"d M Y" }}</td>
+                        <td><span class="status">{{ record.status }}</span></td>
+                        <td>{{ record.remarks|default:"—" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:30px;">
+                            No attendance records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 NagarSetu | Smart City Governance Portal
+    </footer>
+
+</div>
+</body>
+</html>

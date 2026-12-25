@@ -1,0 +1,225 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KHOJ | Submit Claim</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(240,248,245,.65), rgba(240,248,245,.75)),
+        url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #263b35;
+}
+
+.navbar {
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #07845f;
+    letter-spacing: 2px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #087b5a;
+    font-weight: 600;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 55px auto;
+}
+
+.card {
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.13);
+}
+
+h1 {
+    text-align: center;
+    color: #087b5a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #65756e;
+    margin-bottom: 28px;
+}
+
+.item-box {
+    background: rgba(13,148,105,.08);
+    border: 1px solid rgba(13,148,105,.2);
+    padding: 17px;
+    border-radius: 13px;
+    margin-bottom: 23px;
+}
+
+.item-box h3 {
+    color: #087b5a;
+    margin-bottom: 8px;
+}
+
+.item-box p {
+    margin: 5px 0;
+    color: #52645c;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 145px;
+    padding: 14px;
+    border: 1px solid #cbd8d1;
+    border-radius: 12px;
+    outline: none;
+    resize: vertical;
+    font-size: 15px;
+    background: rgba(255,255,255,.9);
+}
+
+textarea:focus {
+    border-color: #0a9b70;
+    box-shadow: 0 0 0 3px rgba(10,155,112,.12);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#07966b,#087451);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8,116,81,.25);
+}
+
+.messages {
+    margin-bottom: 18px;
+}
+
+.message {
+    background: #fff1d6;
+    color: #805b16;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+}
+
+.note {
+    font-size: 13px;
+    color: #78877f;
+    margin-top: 14px;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .card {
+        padding: 23px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">✦ KHOJ</div>
+    <a href="{% url 'item_details' item.id %}">← Back to Item</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📩 Submit Claim Request</h1>
+        <p class="subtitle">Provide details to help verify your claim.</p>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="item-box">
+            <h3>{{ item.title }}</h3>
+            <p><strong>Type:</strong> {{ item.item_type }}</p>
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p><strong>Date:</strong> {{ item.date_lost_found }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="message">Why are you claiming this item?</label>
+
+            <textarea
+                name="message"
+                id="message"
+                placeholder="Describe the item and explain how you can verify that it belongs to you..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Claim Request →</button>
+        </form>
+
+        <p class="note">
+            Your request will be reviewed before any claim is approved.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

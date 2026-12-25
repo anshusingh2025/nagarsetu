@@ -1,0 +1,284 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Complaint Assignment | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    background:
+        linear-gradient(135deg, rgba(12,15,30,.83), rgba(38,28,55,.72)),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 35px 6%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #e9ddff;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 11px 20px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(15px);
+}
+
+.heading {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.heading h1 {
+    font-size: 34px;
+    color: #e8d9ff;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #ded6ed;
+}
+
+.message {
+    background: rgba(100,200,150,.18);
+    border: 1px solid rgba(150,255,190,.4);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.complaint-card {
+    max-width: 950px;
+    margin: 22px auto;
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.complaint-card h2 {
+    color: #eadcff;
+    margin-bottom: 15px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.detail {
+    background: rgba(255,255,255,.09);
+    padding: 13px;
+    border-radius: 12px;
+    color: #eee7f7;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    display: block;
+    color: #cdb4ff;
+    margin-bottom: 5px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #eadcff;
+    font-weight: 600;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(20,20,35,.85);
+    color: white;
+    outline: none;
+}
+
+select option {
+    background: #292438;
+    color: white;
+}
+
+.assign-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(120deg, #8062bd, #a47bd6);
+    transition: .3s;
+}
+
+.assign-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(164,123,214,.4);
+}
+
+.empty {
+    max-width: 700px;
+    margin: 30px auto;
+    text-align: center;
+    padding: 35px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(15px);
+}
+
+@media(max-width:600px) {
+    body { padding: 20px 4%; }
+    .heading h1 { font-size: 26px; }
+    .complaint-card { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">🏙️ NagarSetu</div>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">
+        ← Admin Dashboard
+    </a>
+</header>
+
+<section class="heading">
+    <h1>📋 Complaint Assignment Center</h1>
+    <p>Assign complaints to the appropriate department and staff.</p>
+</section>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+{% for complaint in complaints %}
+<div class="complaint-card">
+
+    <h2>📌 {{ complaint.title }}</h2>
+
+    <div class="details">
+        <div class="detail">
+            <strong>Complaint ID</strong>
+            {{ complaint.complaint_id }}
+        </div>
+
+        <div class="detail">
+            <strong>Category</strong>
+            {{ complaint.category }}
+        </div>
+
+        <div class="detail">
+            <strong>Location</strong>
+            {{ complaint.location }}
+        </div>
+
+        <div class="detail">
+            <strong>Status</strong>
+            {{ complaint.status }}
+        </div>
+
+        <div class="detail">
+            <strong>Currently Assigned</strong>
+            {{ complaint.assigned_to.username|default:"Not Assigned" }}
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="complaint_id" value="{{ complaint.id }}">
+
+        <label>Select Department</label>
+        <select name="department_id" class="department-select" required>
+            <option value="">-- Choose Department --</option>
+            {% for department in departments %}
+                <option value="{{ department.id }}">
+                    {{ department.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Select Department Staff</label>
+        <select name="staff_id" class="staff-select" required>
+            <option value="">-- Choose Staff Member --</option>
+            {% for staff in staff_profiles %}
+                <option value="{{ staff.id }}"
+                        data-department="{{ staff.department_id }}">
+                    {{ staff.user.username }} - {{ staff.designation }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="assign-btn">
+            Assign Complaint →
+        </button>
+    </form>
+</div>
+{% empty %}
+<div class="empty">
+    <h2>📭 No Complaints Found</h2>
+    <p>There are currently no complaints to assign.</p>
+</div>
+{% endfor %}
+
+<script>
+document.querySelectorAll('.complaint-card').forEach(card => {
+    const department = card.querySelector('.department-select');
+    const staff = card.querySelector('.staff-select');
+
+    department.addEventListener('change', function() {
+        staff.value = '';
+
+        Array.from(staff.options).forEach(option => {
+            if (!option.value) return;
+
+            option.hidden =
+                option.dataset.department !== department.value;
+        });
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | My Claims</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 7%;
+    color: #fff;
+    background:
+        linear-gradient(135deg, rgba(20,25,50,.78), rgba(32,20,65,.72)),
+        url("{% static 'images/city-bg.jpg' %}") center/cover fixed;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #b9f4ef;
+}
+
+.back {
+    text-decoration: none;
+    color: white;
+    padding: 11px 20px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(12px);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #d8d0ff;
+}
+
+.heading p {
+    color: #e2e5f5;
+}
+
+.claims-container {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.claim-card {
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.28);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+.claim-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.19);
+}
+
+.claim-card h2 {
+    font-size: 22px;
+    color: #b9f4ef;
+    margin-bottom: 15px;
+}
+
+.info {
+    margin: 12px 0;
+    color: #f0efff;
+    font-size: 14px;
+}
+
+.status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.pending {
+    background: rgba(255,180,70,.22);
+    color: #ffd18a;
+    border: 1px solid #ffc36b;
+}
+
+.approved {
+    background: rgba(70,220,145,.2);
+    color: #8affc0;
+    border: 1px solid #70e8a5;
+}
+
+.rejected {
+    background: rgba(255,90,110,.2);
+    color: #ffabb8;
+    border: 1px solid #ff8d9e;
+}
+
+.message {
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 12px;
+    background: rgba(15,15,40,.25);
+    color: #e7e5ff;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(15px);
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 22px 5%;
+    }
+    .heading h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ KHOJ</div>
+    <a href="{% url 'khoj_home' %}" class="back">← Back to KHOJ</a>
+</header>
+
+<section class="heading">
+    <h1>📩 My Claims</h1>
+    <p>Track your lost and found claim requests</p>
+</section>
+
+<div class="claims-container">
+
+{% for claim in claims %}
+
+<div class="claim-card">
+
+    <h2>{{ claim.item.title }}</h2>
+
+    <div class="info">
+        <strong>Claim ID:</strong> #{{ claim.id }}
+    </div>
+
+    <div class="info">
+        <strong>Category:</strong> {{ claim.item.category }}
+    </div>
+
+    <div class="info">
+        <strong>Location:</strong> {{ claim.item.location }}
+    </div>
+
+    <div class="info">
+        <strong>Submitted:</strong> {{ claim.created_at|date:"d M Y" }}
+    </div>
+
+    <div class="info">
+        <strong>Status:</strong>
+
+        {% if claim.status == 'Pending' %}
+            <span class="status pending">⏳ Pending</span>
+        {% elif claim.status == 'Approved' %}
+            <span class="status approved">✓ Approved</span>
+        {% elif claim.status == 'Rejected' %}
+            <span class="status rejected">✕ Rejected</span>
+        {% endif %}
+    </div>
+
+    <div class="message">
+        <strong>Your Message:</strong><br>
+        {{ claim.message }}
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+    <h2>📭 No Claims Yet</h2>
+    <p>You have not submitted any claim requests.</p>
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

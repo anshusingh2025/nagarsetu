@@ -1,0 +1,281 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Edit Item</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 15px;
+    color: white;
+    background: #292a31;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(20,20,28,.65),rgba(20,20,28,.75)),
+        url("{% static 'images/images-bg.png' %}") center/cover;
+    filter: grayscale(100%);
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.back {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 1px solid #aaa;
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    margin-bottom: 25px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    color: #e4d5ff;
+}
+
+.heading p {
+    color: #ccc;
+    margin-top: 8px;
+}
+
+.glass {
+    padding: 30px;
+    border-radius: 22px;
+    background: rgba(220,220,230,.13);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    color: #eee3ff;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: rgba(20,20,28,.55);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 11px;
+    outline: none;
+    font-size: 15px;
+}
+
+select option {
+    background: #303039;
+    color: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #c6a0ff;
+    box-shadow: 0 0 10px rgba(190,150,255,.3);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.save {
+    color: white;
+    background: linear-gradient(135deg,#7950b5,#a77bd7);
+}
+
+.cancel {
+    color: white;
+    background: rgba(255,255,255,.16);
+    border: 1px solid #aaa;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.messages {
+    margin-bottom: 18px;
+    color: #ffe3a6;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #ddd;
+}
+
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .full {
+        grid-column: auto;
+    }
+    .buttons {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="{% url 'admin_item_details' item.id %}" class="back">
+    ← Back to Item Details
+</a>
+
+<div class="heading">
+    <h1>✦ Edit Item Report</h1>
+    <p>KHOJ Admin | Update Lost & Found Information</p>
+</div>
+
+<div class="glass">
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>Item Title</label>
+                <input type="text" name="title"
+                       value="{{ item.title }}" required>
+            </div>
+
+            <div class="field">
+                <label>Item Type</label>
+                <select name="item_type" required>
+                    <option value="Lost"
+                    {% if item.item_type == 'Lost' %}selected{% endif %}>
+                        Lost
+                    </option>
+                    <option value="Found"
+                    {% if item.item_type == 'Found' %}selected{% endif %}>
+                        Found
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Category</label>
+                <input type="text" name="category"
+                       value="{{ item.category }}" required>
+            </div>
+
+            <div class="field">
+                <label>Location</label>
+                <input type="text" name="location"
+                       value="{{ item.location }}" required>
+            </div>
+
+            <div class="field">
+                <label>Date Lost / Found</label>
+                <input type="date" name="date_lost_found"
+                       value="{{ item.date_lost_found|date:'Y-m-d' }}"
+                       required>
+            </div>
+
+            <div class="field full">
+                <label>Contact Mobile</label>
+                <input type="text" name="contact_mobile"
+                       value="{{ item.contact_mobile }}" required>
+            </div>
+
+            <div class="field full">
+                <label>Description</label>
+                <textarea name="description">{{ item.description }}</textarea>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="save">
+                ✓ Save Changes
+            </button>
+
+            <a href="{% url 'admin_item_details' item.id %}"
+               class="cancel">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+<div class="footer">
+    ✦ KHOJ | Lost & Found Management System
+    <br>Find • Return • Reconnect 💜
+</div>
+
+</div>
+</body>
+</html>

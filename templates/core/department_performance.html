@@ -1,0 +1,468 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department Performance | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: white;
+    background:
+        linear-gradient(rgba(15,20,30,.82), rgba(15,20,30,.88)),
+        url("{% static 'images/city-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.navbar {
+    padding: 18px 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(18px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #e5d4ff;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.heading {
+    text-align: center;
+    margin: 40px 0 30px;
+}
+
+.heading h1 {
+    font-size: 34px;
+    color: #e5d4ff;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #d1d5db;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card, .department-card {
+    background: rgba(255,255,255,.11);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.card small {
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: 30px;
+    color: #e5d4ff;
+}
+
+.department-card {
+    margin-bottom: 22px;
+}
+
+.department-card h2 {
+    color: #e5d4ff;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.metric {
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.08);
+}
+
+.metric small {
+    display: block;
+    color: #d1d5db;
+    margin-bottom: 8px;
+}
+
+.metric strong {
+    font-size: 23px;
+}
+
+.progress-bg {
+    height: 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.18);
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#a78bfa,#67e8f9);
+}
+
+.rate {
+    margin-top: 12px;
+    color: #a5f3d0;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #d1d5db;
+}
+
+@media(max-width:750px) {
+    .stats, .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:480px) {
+    body {
+        padding: 12px;
+    }
+
+    .stats, .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+}
+
+
+.chart-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.chart-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.chart-card h3 {
+    color: white;
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 18px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+
+.export-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.export-btn {
+    padding: 13px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.pdf-btn {
+    background: linear-gradient(135deg, #c94b68, #8e3150);
+}
+
+.excel-btn {
+    background: linear-gradient(135deg, #249b70, #126348);
+}
+
+.export-btn:hover {
+    transform: translateY(-4px);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <nav class="navbar">
+        <div class="logo">✦ NagarSetu</div>
+        <a href="{% url 'admin_dashboard' %}">← Admin Dashboard</a>
+    </nav>
+
+    <div class="heading">
+        <h1>🏢 Department Performance</h1>
+        <p>Department-wise Complaint Analytics & Resolution Report</p>
+    </div>
+
+
+
+<div class="chart-section">
+
+    <div class="chart-card">
+        <h3>📊 Department-wise Complaints</h3>
+        <div id="departmentChart"></div>
+
+    </div>
+
+    <div class="chart-card">
+        <h3>📌 Complaint Status Overview</h3>
+        <div id="statusChart"></div>
+
+    </div>
+
+    <div class="chart-card">
+        <h3>🏆 Department Resolution Rate</h3>
+        <div id="resolutionChart"></div>
+
+    </div>
+
+</div>
+
+
+
+<div class="stats">
+
+    <div class="card">
+        <small>Total Departments</small>
+        <h2>{{ total_departments }}</h2>
+    </div>
+
+    <div class="card">
+        <small>Total Complaints</small>
+        <h2>{{ total_complaints }}</h2>
+    </div>
+
+    <div class="card">
+        <small>Departments with Complaints</small>
+        <h2>{{ departments_with_complaints }}</h2>
+    </div>
+
+    <div class="card">
+        <small>Performance Report</small>
+        <h2>Live</h2>
+    </div>
+
+</div>
+
+
+<div class="export-buttons">
+
+    <a href="{% url 'export_department_performance_pdf' %}"
+       class="export-btn pdf-btn">
+        📄 Download PDF
+    </a>
+
+    <a href="{% url 'export_department_performance_excel' %}"
+       class="export-btn excel-btn">
+        📊 Download Excel
+    </a>
+
+</div>
+
+
+    </div>
+
+    {% for item in department_data %}
+    <div class="department-card">
+
+        <h2>🏢 {{ item.department.name }}</h2>
+
+        <div class="metrics">
+            <div class="metric">
+                <small>Total Complaints</small>
+                <strong>{{ item.total }}</strong>
+            </div>
+
+            <div class="metric">
+                <small>Pending</small>
+                <strong>{{ item.pending }}</strong>
+            </div>
+
+            <div class="metric">
+                <small>In Progress</small>
+                <strong>{{ item.in_progress }}</strong>
+            </div>
+
+            <div class="metric">
+                <small>Resolved</small>
+                <strong>{{ item.resolved }}</strong>
+            </div>
+        </div>
+
+        <div class="progress-bg">
+            <div class="progress-fill"
+                 style="width: {{ item.resolution_rate }}%;">
+            </div>
+        </div>
+
+        <div class="rate">
+            Resolution Rate: {{ item.resolution_rate }}%
+        </div>
+
+    </div>
+    {% empty %}
+    <div class="department-card empty">
+        No departments available yet.
+    </div>
+    {% endfor %}
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+<script>
+const labels = [
+    {% for item in department_data %}
+        "{{ item.department.name|escapejs }}",
+    {% endfor %}
+];
+
+const totals = [
+    {% for item in department_data %}
+        {{ item.total }},
+    {% endfor %}
+];
+
+const pending = [
+    {% for item in department_data %}
+        {{ item.pending }},
+    {% endfor %}
+];
+
+const progress = [
+    {% for item in department_data %}
+        {{ item.in_progress }},
+    {% endfor %}
+];
+
+const resolved = [
+    {% for item in department_data %}
+        {{ item.resolved }},
+    {% endfor %}
+];
+
+const rates = [
+    {% for item in department_data %}
+        {{ item.resolution_rate }},
+    {% endfor %}
+];
+
+function createBars(id, values, suffix = "") {
+    const container = document.getElementById(id);
+    const max = Math.max(...values, 1);
+
+    container.innerHTML = values.map((value, index) => `
+        <div style="margin:16px 0;">
+            <div style="display:flex;justify-content:space-between;color:white;margin-bottom:6px;">
+                <span>${labels[index]}</span>
+                <b>${value}${suffix}</b>
+            </div>
+            <div style="height:13px;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;">
+                <div style="height:100%;width:${value / max * 100}%;background:linear-gradient(90deg,#9b8cff,#66d19e);border-radius:20px;"></div>
+            </div>
+        </div>
+    `).join("");
+}
+
+createBars("departmentChart", totals);
+createBars("resolutionChart", rates, "%");
+
+const statusTotal = [
+    pending.reduce((a,b) => a+b, 0),
+    progress.reduce((a,b) => a+b, 0),
+    resolved.reduce((a,b) => a+b, 0)
+];
+
+const statusNames = ["Pending", "In Progress", "Resolved"];
+const statusColors = ["#ffc857", "#64b5f6", "#66d19e"];
+
+document.getElementById("statusChart").innerHTML =
+    statusNames.map((name, i) => `
+        <div style="margin:18px 0;color:white;">
+            <div style="display:flex;justify-content:space-between;">
+                <b>${name}</b>
+                <b>${statusTotal[i]}</b>
+            </div>
+            <div style="height:16px;background:rgba(255,255,255,.15);border-radius:20px;margin-top:7px;overflow:hidden;">
+                <div style="height:100%;width:${
+                    statusTotal.reduce((a,b)=>a+b,0)
+                    ? statusTotal[i] / statusTotal.reduce((a,b)=>a+b,0) * 100
+                    : 0
+                }%;background:${statusColors[i]};"></div>
+            </div>
+        </div>
+    `).join("");
+</script>
+
+
+
+
+</body>
+</html>

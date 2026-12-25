@@ -1,0 +1,387 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu - User Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(20,10,45,.55),rgba(30,10,55,.7)),
+        url("{% static 'images/city-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.25);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff9bd5;
+}
+
+.navbar a, .back-btn {
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#a855f7,#ec4899);
+}
+
+.container {
+    max-width: 850px;
+    width: 90%;
+    margin: 55px auto;
+}
+
+.profile-card {
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.profile-top {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+    margin: auto auto 15px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(135deg,#a855f7,#ec4899);
+    border: 3px solid rgba(255,255,255,.5);
+}
+
+.profile-top h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.profile-top p {
+    color: #eadcff;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.detail-box {
+    padding: 19px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    overflow-wrap: anywhere;
+}
+
+.detail-box span {
+    display: block;
+    color: #f3c7ff;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.detail-box h3 {
+    font-size: 16px;
+}
+
+.back {
+    margin-top: 30px;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+}
+
+/* COMPLAINT ANALYTICS */
+
+.complaint-analytics {
+    margin-top: 35px;
+}
+
+.complaint-analytics h2 {
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.complaint-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.complaint-stat {
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.complaint-stat span {
+    display: block;
+    color: #f3c7ff;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.complaint-stat h3 {
+    font-size: 28px;
+}
+
+.history {
+    margin-top: 35px;
+}
+
+.history h2 {
+    margin-bottom: 18px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    font-size: 14px;
+}
+
+.history-table th {
+    color: #ffc5f0;
+    background: rgba(255,255,255,.12);
+}
+
+.history-table tr:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.history-table .status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.17);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 14px;
+}
+
+@media(max-width:650px) {
+    .complaint-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+    <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+</nav>
+
+<div class="container">
+
+<div class="profile-card">
+
+    <div class="profile-top">
+        <div class="avatar">
+            {{ selected_user.username|first|upper }}
+        </div>
+
+        <h1>{{ selected_user.username }}</h1>
+        <p>NagarSetu Registered User</p>
+    </div>
+
+    <div class="details">
+
+        <div class="detail-box">
+            <span>👤 Username</span>
+            <h3>{{ selected_user.username }}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>📧 Email Address</span>
+            <h3>{{ selected_user.email|default:"Not Provided" }}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>📱 Mobile Number</span>
+            <h3>{% if profile %}{{ profile.mobile|default:"Not Provided" }}{% else %}Not Provided{% endif %}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>📍 State</span>
+            <h3>{% if profile %}{{ profile.state|default:"Not Provided" }}{% else %}Not Provided{% endif %}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>🏙️ District</span>
+            <h3>{% if profile %}{{ profile.district|default:"Not Provided" }}{% else %}Not Provided{% endif %}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>🌆 City</span>
+            <h3>{% if profile %}{{ profile.city|default:"Not Provided" }}{% else %}Not Provided{% endif %}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>🟢 Account Status</span>
+            <h3>{% if selected_user.is_active %}Active{% else %}Inactive{% endif %}</h3>
+        </div>
+
+        <div class="detail-box">
+            <span>📅 Registration Date</span>
+            <h3>{{ selected_user.date_joined|date:"d M Y, h:i A" }}</h3>
+        </div>
+
+    </div>
+
+<!-- COMPLAINT ANALYTICS -->
+
+<section class="complaint-analytics">
+
+    <h2>📊 Complaint Analytics</h2>
+
+    <div class="complaint-stats">
+
+        <div class="complaint-stat">
+            <span>📢 Total Complaints</span>
+            <h3>{{ total_user_complaints }}</h3>
+        </div>
+
+        <div class="complaint-stat">
+            <span>⏳ Pending</span>
+            <h3>{{ pending_user_complaints }}</h3>
+        </div>
+
+        <div class="complaint-stat">
+            <span>🔄 In Progress</span>
+            <h3>{{ progress_user_complaints }}</h3>
+        </div>
+
+        <div class="complaint-stat">
+            <span>✅ Resolved</span>
+            <h3>{{ resolved_user_complaints }}</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COMPLAINT HISTORY -->
+
+<section class="history">
+
+    <h2>📋 User Complaint History</h2>
+
+    <div class="table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for complaint in user_complaints %}
+
+                <tr>
+                    <td>{{ complaint.complaint_id }}</td>
+                    <td>{{ complaint.title }}</td>
+                    <td>{{ complaint.category }}</td>
+                    <td>{{ complaint.location }}</td>
+                    <td>
+                        <span class="status">
+                            {{ complaint.status }}
+                        </span>
+                    </td>
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" style="text-align:center;">
+                        This user has not submitted any complaints yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+    <div class="back">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Admin Dashboard
+        </a>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Item Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+    background:
+        linear-gradient(rgba(25,9,58,.55),rgba(25,9,58,.65)),
+        url("{% static 'images/images1-bg.png' %}") center/cover fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #e8c7ff;
+    font-size: 30px;
+    text-shadow: 0 0 15px #063d2f;
+}
+
+.back {
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,.15);
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(27, 26, 26, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px;
+    border-radius: 25px;
+    background: rgba(35, 32, 39, 0.43);
+    border: 1px solid rgba(194, 175, 175, 0.35);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.image-box {
+    min-height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.no-image {
+    color: #e8d8ff;
+    font-size: 18px;
+    text-align: center;
+    padding: 30px;
+}
+
+.details h2 {
+    font-size: 28px;
+    color: #f0d9ff;
+    margin-bottom: 12px;
+}
+
+.details p {
+    margin: 15px 0;
+    line-height: 1.6;
+    color: #f4eaff;
+    overflow-wrap: anywhere;
+}
+
+.details strong {
+    color: #d7b5ff;
+}
+
+.status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+.description {
+    padding: 15px;
+    background: rgba(255,255,255,.10);
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #e8d8ff;
+}
+
+@media(max-width: 750px) {
+    body { padding: 15px; }
+    .card { grid-template-columns: 1fr; padding: 18px; }
+    .header h1 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>✦ KHOJ ADMIN</h1>
+        <a href="{% url 'admin_items_dashboard' %}" class="back">
+            ← Back to Items
+        </a>
+    </div>
+
+    <div class="card">
+
+        <div class="image-box">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            {% else %}
+                <div class="no-image">
+                    📦<br><br>
+                    No Item Image Uploaded
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="details">
+
+            <h2>{{ item.title }}</h2>
+
+            <p><strong>Item ID:</strong> #{{ item.id }}</p>
+
+            <p><strong>Item Type:</strong> {{ item.item_type }}</p>
+
+            <p><strong>Category:</strong> {{ item.category }}</p>
+
+            <p><strong>Location:</strong> {{ item.location }}</p>
+
+            <p><strong>Date Lost/Found:</strong>
+                {{ item.date_lost_found|date:"d M Y" }}
+            </p>
+
+            <p><strong>Reported By:</strong>
+                {{ item.user.username }}
+            </p>
+
+            <p><strong>Contact Mobile:</strong>
+                {{ item.contact_mobile }}
+            </p>
+
+            <p><strong>Current Status:</strong>
+                <span class="status">{{ item.status }}</span>
+            </p>
+
+            <div class="description">
+                <strong>📝 Description</strong>
+                <p>{{ item.description|default:"No description provided." }}</p>
+            </div>
+
+            <p>
+                <strong>Reported On:</strong>
+                {{ item.created_at|date:"d M Y, h:i A" }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN ACTION BUTTONS -->
+    <div style="
+        display:flex;
+        justify-content:flex-end;
+        gap:15px;
+        flex-wrap:wrap;
+        margin-top:25px;
+        padding:20px;
+        background:rgba(210,210,220,.12);
+        border:1px solid rgba(255,255,255,.3);
+        border-radius:18px;
+        backdrop-filter:blur(15px);
+    ">
+
+        <a href="{% url 'admin_edit_item' item.id %}"
+           style="
+           text-decoration:none;
+           padding:13px 25px;
+           border-radius:12px;
+           color:white;
+           font-weight:bold;
+           background:linear-gradient(135deg,#7654a8,#a78bd0);
+           border:1px solid #d8c5f5;
+           ">
+           ✎ Edit Item
+        </a>
+
+        <form method="POST"
+              action="{% url 'admin_delete_item' item.id %}"
+              onsubmit="return confirm('Are you sure you want to delete this item?');">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                style="
+                padding:13px 25px;
+                border-radius:12px;
+                border:1px solid #e5a0a0;
+                color:white;
+                font-weight:bold;
+                cursor:pointer;
+                background:linear-gradient(135deg,#777780,#a83d4b);
+                ">
+                🗑 Delete Item
+            </button>
+        </form>
+
+    </div>
+
+    <div class="footer">
+        ✦ KHOJ | Lost & Found Management System
+        <br>
+        <small>Find • Return • Reconnect 💜</small>
+    </div>
+
+</div>
+</body>
+</html>

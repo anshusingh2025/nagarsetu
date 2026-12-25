@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | My Reported Items</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 7%;
+    color: white;
+    background:
+        linear-gradient(rgba(5,20,17,.85), rgba(5,20,17,.92)),
+        url('https://images.unsplash.com/photo-1519501025264-65ba15a82390');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.logo {
+    color: #e5c77d;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+a {
+    color: #f1d995;
+    text-decoration: none;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #c4d5ce;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.item-card {
+    padding: 23px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.item-card h2 {
+    color: #f1d995;
+    margin-bottom: 12px;
+}
+
+.item-card p {
+    margin: 9px 0;
+    color: #e1ebe6;
+    overflow-wrap: anywhere;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 13px;
+    margin-bottom: 13px;
+    border-radius: 20px;
+    background: rgba(229,199,125,.2);
+    color: #ffe7a8;
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.15);
+    color: #fff0bd;
+    font-weight: 700;
+}
+
+.item-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.empty {
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    background: rgba(255,255,255,.1);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 11px 20px;
+    border-radius: 25px;
+    background: #e5c77d;
+    color: #17352d;
+    font-weight: 700;
+}
+
+@media(max-width:600px) {
+    body { padding: 22px 5%; }
+    .heading h1 { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ KHOJ</div>
+    <a href="{% url 'khoj_home' %}">← Back to Home</a>
+</header>
+
+<section class="heading">
+    <h1>📋 My Reported Items</h1>
+    <p>Track all the Lost & Found items you have reported.</p>
+</section>
+
+{% if items %}
+<div class="items">
+
+    {% for item in items %}
+    <div class="item-card">
+
+        {% if item.image %}
+            <img src="{{ item.image.url }}" class="item-image" alt="Item photo">
+        {% endif %}
+
+        <span class="tag">{{ item.item_type }}</span>
+
+        <h2>{{ item.title }}</h2>
+
+        <p><strong>Category:</strong> {{ item.category }}</p>
+        <p><strong>Location:</strong> {{ item.location }}</p>
+        <p><strong>Date:</strong> {{ item.date_lost_found }}</p>
+        <p><strong>Reported:</strong> {{ item.created_at|date:"d M Y" }}</p>
+
+        <span class="status">Status: {{ item.status }}</span>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% else %}
+<div class="empty">
+    <h2>No Items Reported Yet</h2>
+    <p>You have not submitted any Lost or Found item.</p>
+    <a class="back" href="{% url 'submit_item' %}">Report an Item</a>
+</div>
+{% endif %}
+
+<a class="back" href="{% url 'khoj_home' %}">← Back to KHOJ</a>
+
+</body>
+</html>

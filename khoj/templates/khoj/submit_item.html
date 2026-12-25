@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Report Item</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,sans-serif}
+body{
+ min-height:100vh;padding:30px 15px;color:white;
+ background:linear-gradient(120deg,rgba(3,27,30,.9),rgba(7,65,53,.75)),
+ url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85');
+ background-size:cover;background-position:center;background-attachment:fixed;
+}
+.container{
+ max-width:700px;margin:25px auto;padding:35px;
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.25);
+ border-radius:24px;backdrop-filter:blur(18px);
+ box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+h1{text-align:center;color:#79ebc5;margin-bottom:10px}
+.subtitle{text-align:center;color:#d8eee8;margin-bottom:28px}
+label{display:block;margin:17px 0 8px;font-weight:600}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.12);
+ color:white;outline:none;font-size:15px;
+}
+input::placeholder,textarea::placeholder{color:#d2e5df}
+select option{color:#123;background:white}
+textarea{resize:vertical;min-height:110px}
+button{
+ width:100%;padding:15px;margin-top:25px;border:0;
+ border-radius:30px;background:linear-gradient(135deg,#20b98d,#74e5b8);
+ color:#06362a;font-size:17px;font-weight:700;cursor:pointer;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #20b98d55}
+.back{display:block;text-align:center;margin-top:20px;color:#a6ffdc;text-decoration:none}
+@media(max-width:500px){.container{padding:23px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>✦ Report an Item</h1>
+<p class="subtitle">Help the community reconnect lost belongings.</p>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<label>Item Type</label>
+<select name="item_type" required>
+<option value="">Select Item Type</option>
+<option value="Lost">Lost Item</option>
+<option value="Found">Found Item</option>
+</select>
+
+<label>Item Title</label>
+<input type="text" name="title" placeholder="Example: Black Wallet" required>
+
+<label>Description</label>
+<textarea name="description" placeholder="Describe the item..." required></textarea>
+
+<label>Category</label>
+<select name="category" required>
+<option value="">Select Category</option>
+<option>Mobile</option>
+<option>Documents</option>
+<option>Wallet / Purse</option>
+<option>Electronics</option>
+<option>Keys</option>
+<option>Bag</option>
+<option>Clothing</option>
+<option>Other</option>
+</select>
+
+<label>Location</label>
+<input type="text" name="location" placeholder="Where was it lost or found?" required>
+
+<label>Date Lost / Found</label>
+<input type="date" name="date_lost_found" required>
+
+<label>Upload Item Image (Optional)</label>
+<input type="file" name="image" accept="image/*">
+
+<label>Contact Mobile</label>
+<input type="tel" name="contact_mobile" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10 digit mobile number" required>
+
+<button type="submit">Submit Item Report</button>
+</form>
+
+<a class="back" href="{% url 'khoj_home' %}">← Back to KHOJ Home</a>
+</div>
+
+</body>
+</html>

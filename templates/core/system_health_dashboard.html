@@ -1,0 +1,266 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu | System Health</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #f1f5f9;
+    background:
+        linear-gradient(120deg, rgba(5,12,19,.88), rgba(5,30,34,.78)),
+        url("{% static 'images/city-bg.jpg' %}") center/cover fixed;
+}
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #e2fdf6;
+}
+
+.header p {
+    color: #a8c5c2;
+    margin-top: 7px;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.glass {
+    background: rgba(15,35,39,.58);
+    border: 1px solid rgba(180,230,220,.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.30);
+}
+
+.status-banner {
+    padding: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.status-icon {
+    font-size: 35px;
+    background: rgba(16,185,129,.15);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.status-banner h2 {
+    color: #6ee7b7;
+    margin-bottom: 6px;
+}
+
+.status-banner p {
+    color: #b7ceca;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(94,234,212,.55);
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #b7d4cf;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+.card small {
+    display: block;
+    color: #8daaa5;
+    margin-top: 8px;
+}
+
+.details {
+    padding: 25px;
+}
+
+.details h2 {
+    margin-bottom: 20px;
+    color: #b8fff0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 5px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    color: #cbd5d1;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.online {
+    color: #6ee7b7;
+    font-weight: bold;
+}
+
+.offline {
+    color: #fca5a5;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    color: #91aaa5;
+    margin-top: 28px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .header h1 { font-size: 25px; }
+    .status-banner { align-items: flex-start; }
+    .detail-row { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>⚡ System Health Dashboard</h1>
+            <p>NagarSetu Smart City Monitoring Center</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Admin Dashboard
+        </a>
+    </div>
+
+    <div class="glass status-banner">
+        <div class="status-icon">🟢</div>
+        <div>
+            <h2>System Monitoring Active</h2>
+            <p>Live overview of NagarSetu application information.</p>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="glass card">
+            <div class="icon">👥</div>
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+            <small>Registered NagarSetu accounts</small>
+        </div>
+
+        <div class="glass card">
+            <div class="icon">📋</div>
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+            <small>Complaints submitted</small>
+        </div>
+
+        <div class="glass card">
+            <div class="icon">⏳</div>
+            <h3>Pending Complaints</h3>
+            <h2>{{ pending_complaints }}</h2>
+            <small>Awaiting action</small>
+        </div>
+
+        <div class="glass card">
+            <div class="icon">✅</div>
+            <h3>Resolved Complaints</h3>
+            <h2>{{ resolved_complaints }}</h2>
+            <small>Successfully resolved</small>
+        </div>
+
+    </div>
+
+    <div class="glass details">
+        <h2>⚙️ Technical System Information</h2>
+
+        <div class="detail-row">
+            <span>Database Connection</span>
+            <strong class="{% if database_status == 'Online' %}online{% else %}offline{% endif %}">
+                {{ database_status }}
+            </strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Django Version</span>
+            <strong>{{ django_version }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Python Version</span>
+            <strong>{{ python_version }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Debug Mode</span>
+            <strong>{{ debug_mode }}</strong>
+        </div>
+    </div>
+
+    <div class="footer">
+        NagarSetu System Health Monitoring | Smart City Administration
+    </div>
+
+</div>
+</body>
+</html>

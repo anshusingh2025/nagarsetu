@@ -1,0 +1,215 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Performance | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        linear-gradient(135deg, rgba(20,20,35,.78), rgba(55,35,80,.65)),
+        url("{% static 'images/images2-bg.png' %}") center/cover fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.navbar, .glass {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+.navbar {
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navbar a, .back-btn {
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg,#a855f7,#4777ff);
+    padding: 11px 18px;
+    border-radius: 10px;
+}
+
+.heading {
+    text-align: center;
+    margin: 35px 0 25px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: #e0d9f5;
+}
+
+.staff-info {
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.staff-info h2 {
+    color: #e3c6ff;
+    margin-bottom: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px;
+    text-align: center;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.19);
+}
+
+.stat-card h3 {
+    color: #e5d4ff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.number {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.purple { color: #d8a5ff; }
+.orange { color: #ffc078; }
+.blue { color: #9bcaff; }
+.green { color: #8df0bd; }
+
+.progress-section {
+    margin-top: 25px;
+    padding: 25px;
+}
+
+.progress-section h2 {
+    margin-bottom: 18px;
+}
+
+.progress-track {
+    height: 17px;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: {{ resolution_rate }}%;
+    background: linear-gradient(90deg,#a855f7,#54d6a0);
+    border-radius: 20px;
+}
+
+.rate {
+    font-size: 30px;
+    color: #8df0bd;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.note {
+    margin-top: 22px;
+    color: #e5dcf5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+    .heading h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="navbar">
+        <h2>🏙️ NagarSetu</h2>
+        <a href="{% url 'admin_staff_details' staff.id %}">← Back to Staff Profile</a>
+    </div>
+
+    <div class="heading">
+        <h1>📊 Staff Performance Dashboard</h1>
+        <p>Department Complaint Performance Overview</p>
+    </div>
+
+    <div class="glass staff-info">
+        <h2>👤 {{ staff.user.username }}</h2>
+        <p>Department: {{ staff.department.name }}</p>
+        <p>Designation: {{ staff.designation }}</p>
+    </div>
+
+    <div class="stats">
+        <div class="glass stat-card">
+            <h3>Total Assigned Complaints</h3>
+            <div class="number purple">{{ total }}</div>
+        </div>
+
+        <div class="glass stat-card">
+            <h3>Pending Complaints</h3>
+            <div class="number orange">{{ pending }}</div>
+        </div>
+
+        <div class="glass stat-card">
+            <h3>In Progress</h3>
+            <div class="number blue">{{ in_progress }}</div>
+        </div>
+
+        <div class="glass stat-card">
+            <h3>Resolved Complaints</h3>
+            <div class="number green">{{ resolved }}</div>
+        </div>
+    </div>
+
+    <div class="glass progress-section">
+        <h2>Resolution Performance</h2>
+        <div class="progress-track">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="rate">{{ resolution_rate }}%</div>
+        <p class="note">
+            Resolution rate is calculated using resolved complaints
+            divided by total complaints in this staff member's department.
+            This is department-level data, not an individual staff score.
+        </p>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Complaints | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 7%;
+    color: #f5f5f5;
+    background:
+        linear-gradient(120deg, rgba(20,23,28,.88), rgba(65,68,75,.72)),
+        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #fff;
+}
+
+.header p {
+    color: #d0d0d0;
+    margin-top: 8px;
+}
+
+.back {
+    text-decoration: none;
+    background: rgba(255,255,255,.16);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: white;
+    transition: .3s;
+}
+
+.back:hover {
+    background: rgba(255,255,255,.3);
+}
+
+.complaint {
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 22px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.top h3 {
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.top small {
+    color: #d0d0d0;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: #e5d7b0;
+    color: #51462c;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status.resolved {
+    background: #cce7d8;
+    color: #205c3e;
+}
+
+.status.progress {
+    background: #d7dce5;
+    color: #344256;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.details div {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 13px;
+    padding: 15px;
+}
+
+.details p {
+    color: #c8c8c8;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.details h4 {
+    color: white;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.description {
+    margin-top: 20px;
+    line-height: 1.7;
+    color: #e2e2e2;
+}
+
+.image-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #f0dfb0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.track-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg,#555b63,#969da5);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: .3s;
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.track-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg,#747b84,#b4bac1);
+}
+
+.escalate-btn {
+    display: inline-block;
+    margin-top: 15px;
+    margin-left: 10px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #7654a8, #b18bdc);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,.3);
+    transition: .3s;
+}
+
+.escalate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.25);
+}
+
+/* FEEDBACK SECTION */
+
+.feedback-box {
+    margin-top: 25px;
+    padding: 23px;
+    border-radius: 17px;
+    background: rgba(225,228,232,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(15px);
+}
+
+.feedback-box h3 {
+    color: #f3e5bd;
+    margin-bottom: 15px;
+}
+
+.feedback-box label {
+    display: block;
+    color: #ededed;
+    margin: 14px 0 8px;
+    font-weight: 600;
+}
+
+.feedback-box select,
+.feedback-box textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.9);
+    color: #30343a;
+    outline: none;
+    font-size: 14px;
+}
+
+.feedback-box textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.submit-feedback {
+    margin-top: 16px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#777e87,#c0c5cb);
+    color: #20242a;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-feedback:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.25);
+}
+
+.feedback-done {
+    margin-top: 22px;
+    padding: 18px;
+    background: rgba(210,220,215,.15);
+    border: 1px solid rgba(210,235,220,.3);
+    border-radius: 13px;
+    color: #e5f4e9;
+}
+
+.feedback-done p {
+    margin-top: 8px;
+    color: #e0e0e0;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px 17px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.25);
+    color: white;
+}
+
+.empty {
+    text-align: center;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(20px);
+    padding: 55px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.empty h2 {
+    margin-bottom: 10px;
+}
+
+.empty p {
+    color: #ddd;
+}
+
+.empty a {
+    display: inline-block;
+    margin-top: 18px;
+    background: #9299a2;
+    color: #171a1e;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #d0d0d0;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 20px 13px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .complaint {
+        padding: 19px;
+    }
+
+    .feedback-box {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>📢 My Complaints</h1>
+            <p>Track your submitted complaints on NagarSetu.</p>
+        </div>
+        <a href="{% url 'dashboard' %}" class="back">← Dashboard</a>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for complaint in complaints %}
+
+    <div class="complaint">
+
+        <div class="top">
+            <div>
+                <h3>{{ complaint.title }}</h3>
+                <small>Complaint ID: {{ complaint.complaint_id }}</small>
+            </div>
+
+            <span class="status
+                {% if complaint.status == 'Resolved' %}resolved
+                {% elif complaint.status == 'In Progress' %}progress
+                {% endif %}">
+                {{ complaint.status }}
+            </span>
+        </div>
+
+        <div class="details">
+            <div>
+                <p>Category</p>
+                <h4>{{ complaint.category }}</h4>
+            </div>
+
+            <div>
+                <p>Location</p>
+                <h4>{{ complaint.location }}</h4>
+            </div>
+
+            <div>
+                <p>Submitted On</p>
+                <h4>{{ complaint.created_at|date:"d M Y" }}</h4>
+            </div>
+        </div>
+
+        <div class="description">
+            {{ complaint.description }}
+        </div>
+
+        {% if complaint.image %}
+        <p>
+            <a class="image-link" href="{{ complaint.image.url }}" target="_blank">
+                🖼 View Uploaded Image
+            </a>
+        </p>
+        {% endif %}
+
+        <a href="{% url 'track_complaint' %}?complaint_id={{ complaint.complaint_id }}"
+           class="track-btn">
+            🔎 Track Now →
+        </a>
+
+        <a href="{% url 'escalate_complaint' complaint.complaint_id %}"
+   class="escalate-btn">
+    🚨 Escalate Complaint →
+</a>
+
+        {% if complaint.status == 'Resolved' %}
+
+            {% if complaint.feedback %}
+
+                <div class="feedback-done">
+                    <h3>⭐ Your Feedback Submitted</h3>
+                    <p>Rating: {{ complaint.feedback.rating }} / 5</p>
+                    {% if complaint.feedback.comment %}
+                        <p>{{ complaint.feedback.comment }}</p>
+                    {% endif %}
+                </div>
+
+            {% else %}
+
+                <div class="feedback-box">
+                    <h3>⭐ Share Your Experience</h3>
+                    <p style="color:#ddd;">
+                        Your complaint is resolved. Please rate our service.
+                    </p>
+
+                    <form method="POST"
+                          action="{% url 'submit_complaint_feedback' complaint.id %}">
+                        {% csrf_token %}
+
+                        <label>Select Your Rating</label>
+
+                        <select name="rating" required>
+                            <option value="">Choose Rating</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Needs Improvement</option>
+                        </select>
+
+                        <label>Your Feedback</label>
+
+                        <textarea name="comment"
+                                  placeholder="Share your experience..."></textarea>
+
+                        <button type="submit" class="submit-feedback">
+                            Submit Feedback →
+                        </button>
+                    </form>
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h2>No Complaints Found</h2>
+        <p>You have not submitted any complaints yet.</p>
+        <a href="{% url 'complaints' %}">Submit Complaint</a>
+    </div>
+
+    {% endfor %}
+
+    <div class="footer">
+        © 2026 NagarSetu | Connecting People, Places & Services
+    </div>
+
+</div>
+</body>
+</html>

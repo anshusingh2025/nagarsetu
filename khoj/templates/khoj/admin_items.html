@@ -1,0 +1,602 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Item Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(25, 9, 58, .48), rgba(25, 9, 58, .58)),
+        url("{% static 'images/images-bg.png' %}");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #e8c7ff;
+    text-shadow: 0 0 15px #231e27;
+}
+
+.header p {
+    color: #eee1ff;
+    margin-top: 7px;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: rgba(27, 25, 29, 0.4);
+    border: 1px solid rgba(255,255,255,.4);
+    backdrop-filter: blur(15px);
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #1a191b;
+    transform: translateY(-3px);
+}
+
+.hero {
+    text-align: center;
+    margin: 25px 0 35px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    text-shadow: 0 0 18px #0d0d0e;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #eadcff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(18, 16, 20, 0.32);
+    border: 1px solid rgba(255,255,255,.4);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    background: rgba(11, 10, 12, 0.4);
+}
+
+.stat-card h3 {
+    color: #eadcff;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 34px;
+}
+
+.stat-card:nth-child(2) h2 { color: #ffb2c8; }
+.stat-card:nth-child(3) h2 { color: #8fffd5; }
+.stat-card:nth-child(4) h2 { color: #ffd27d; }
+.stat-card:nth-child(5) h2 { color: #c5caff; }
+
+.panel {
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(17, 16, 17, 0.4);
+    border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 23px;
+    color: #f4eaff;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filters a {
+    text-decoration: none;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.3);
+    transition: .3s;
+}
+
+.filters a:hover,
+.filters a.active {
+    background: linear-gradient(135deg, #121213, #554179);
+    box-shadow: 0 0 15px rgba(27, 25, 27, 0.6);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+th {
+    text-align: left;
+    padding: 16px 12px;
+    background: rgba(19, 16, 24, 0.3);
+    color: white;
+    font-size: 13px;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    color: white;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: rgba(255,255,255,.09);
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: rgba(255,166,0,.25);
+    color: #ffd27d;
+    border: 1px solid #ffbd55;
+}
+
+.status-approved {
+    background: rgba(0,220,150,.2);
+    color: #8fffd5;
+    border: 1px solid #1f2221;
+}
+
+.status-claimed {
+    background: rgba(100,140,255,.2);
+    color: #c5caff;
+    border: 1px solid #9baaff;
+}
+
+.status-closed {
+    background: rgba(255,100,140,.2);
+    color: #ffb2c8;
+    border: 1px solid #ff8ba9;
+}
+
+.action-form {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.action-form button {
+    border: none;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.approve {
+    background: #16c79a;
+    color: #082f28;
+}
+
+.reject {
+    background: #ff477e;
+    color: white;
+}
+
+.action-form button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.processed {
+    color: #c9ffdF;
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #eadcff;
+}
+
+.message {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #e8d8ff;
+    margin-top: 20px;
+}
+
+@media(max-width: 650px) {
+    body { padding: 15px; }
+    .header h1 { font-size: 25px; }
+    .hero h2 { font-size: 27px; }
+    .panel { padding: 16px; }
+}
+
+
+.advanced-filter {
+    background: rgba(45, 45, 52, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+.advanced-filter h2 {
+    color: #f1f1f1;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.filter-grid input,
+.filter-grid select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.filter-grid select option {
+    background: #333;
+    color: white;
+}
+
+.filter-grid input::placeholder {
+    color: #d0d0d0;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-actions button,
+.filter-actions a {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: #6c5b7b;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-actions a {
+    background: rgba(255,255,255,0.12);
+}
+
+.filter-actions button:hover,
+.filter-actions a:hover {
+    transform: translateY(-3px);
+    background: #88749b;
+}
+
+@media(max-width: 768px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>✦ KHOJ ADMIN</h1>
+            <p>Smart Lost & Found Management System</p>
+        </div>
+
+        <a href="{% url 'khoj_admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="hero">
+        <h2>📦 Item Management</h2>
+        <p>Review, approve and manage Lost & Found reports</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>📦 Total Items</h3>
+            <h2>{{ total_items }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🎒 Lost Items</h3>
+            <h2>{{ lost_items }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🟢 Found Items</h3>
+            <h2>{{ found_items }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>⏳ Pending Approval</h3>
+            <h2>{{ pending_items }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>✓ Approved Items</h3>
+            <h2>{{ approved_items }}</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>🔎 Filter Items</h2>
+
+        <div class="filters">
+
+            <a href="{% url 'admin_items_dashboard' %}"
+               class="{% if not selected_status %}active{% endif %}">
+                All Items
+            </a>
+
+            <a href="?status=Pending"
+               class="{% if selected_status == 'Pending' %}active{% endif %}">
+                Pending
+            </a>
+
+            <a href="?status=Approved"
+               class="{% if selected_status == 'Approved' %}active{% endif %}">
+                Approved
+            </a>
+
+            <a href="?status=Claimed"
+               class="{% if selected_status == 'Claimed' %}active{% endif %}">
+                Claimed
+            </a>
+
+            <a href="?status=Closed"
+               class="{% if selected_status == 'Closed' %}active{% endif %}">
+                Closed
+            </a>
+
+        </div>
+    </div>
+
+<form method="GET" class="advanced-filter">
+
+    <h2>🔎 Advanced Search & Filters</h2>
+
+    <div class="filter-grid">
+
+        <input type="text"
+               name="search"
+               placeholder="Search item name or description..."
+               value="{{ search }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}"
+                    {% if selected_category == cat %}selected{% endif %}>
+                    {{ cat }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Approved" {% if selected_status == 'Approved' %}selected{% endif %}>Approved</option>
+            <option value="Claimed" {% if selected_status == 'Claimed' %}selected{% endif %}>Claimed</option>
+            <option value="Closed" {% if selected_status == 'Closed' %}selected{% endif %}>Closed</option>
+        </select>
+
+        <select name="location">
+            <option value="">All Locations</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}"
+                    {% if selected_location == loc %}selected{% endif %}>
+                    {{ loc }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="date_from" value="{{ date_from }}">
+        <input type="date" name="date_to" value="{{ date_to }}">
+
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit">🔍 Apply Filters</button>
+        <a href="{% url 'admin_items_dashboard' %}">↻ Reset Filters</a>
+    </div>
+
+</form>
+
+
+    <div class="panel">
+        <h2>📋 All Reported Items</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Reported By</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>#{{ item.id }}</td>
+                        <td>
+    <a href="{% url 'admin_item_details' item.id %}"
+       style="color:#e8c7ff; text-decoration:none; font-weight:bold;">
+        {{ item.title }} ↗
+    </a>
+</td>
+                        <td>{{ item.item_type }}</td>
+                        <td>{{ item.category }}</td>
+                        <td>{{ item.location }}</td>
+                        <td>{{ item.user.username }}</td>
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <span class="status status-{{ item.status|lower }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if item.status == 'Pending' %}
+
+                                <div class="action-form">
+
+                                    <form method="POST"
+                                          action="{% url 'update_item_status' item.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="Approved">
+                                        <button type="submit" class="approve">
+                                            ✓ Approve
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'update_item_status' item.id %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="Closed">
+                                        <button type="submit" class="reject">
+                                            ✕ Reject
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            {% else %}
+                                <span class="processed">✓ Processed</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No items found.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        ✦ KHOJ | Smart Lost & Found Management System
+        <br>
+        <small>Together for a Safer Campus 💜</small>
+    </div>
+
+</div>
+</body>
+</html>

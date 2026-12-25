@@ -1,0 +1,73 @@
+
+
+{% load static %}
+
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>About NagarSetu\</title>
+
+\<style> \* {     margin: 0;     padding: 0;     box-sizing: border-box;     font-family: 'Segoe UI', sans-serif; }  body {     min-height: 100vh;     color: white;     background:         linear-gradient(rgba(12, 10, 30, 0.82), rgba(12, 10, 30, 0.88)),         url("{% static 'images/city-bg.jpg' %}") center/cover fixed; }  nav {     display: flex;     justify-content: space-between;     align-items: center;     flex-wrap: wrap;     gap: 15px;     padding: 20px 7%;     background: rgba(15, 12, 35, 0.75);     border-bottom: 1px solid rgba(255,255,255,.15); }  .logo {     font-size: 25px;     font-weight: bold;     color: #d8b4fe; }  nav a {     color: white;     text-decoration: none;     margin-left: 18px; }  nav a\:hover {     color: #d8b4fe; }  .container {     max-width: 1050px;     margin: 55px auto;     padding: 20px; }  .hero, .card {     background: rgba(255,255,255,.09);     border: 1px solid rgba(255,255,255,.18);     backdrop-filter: blur(14px);     border-radius: 20px;     padding: 35px;     margin-bottom: 25px;     box-shadow: 0 10px 35px rgba(0,0,0,.2); }  h1 {     color: #e9d5ff;     font-size: 38px;     margin-bottom: 15px; }  h2 {     color: #d8b4fe;     margin-bottom: 15px; }  p {     color: #eee8ff;     line-height: 1.8;     font-size: 16px; }  .cards {     display: grid;     grid-template-columns: repeat(2, 1fr);     gap: 22px; }  footer {     text-align: center;     padding: 25px;     background: rgba(10,8,25,.75);     color: #d8b4fe; }  @media(max-width: 650px) {     nav {         flex-direction: column;         text-align: center;     }      nav a {         display: inline-block;         margin: 8px;     }      .container {         margin: 25px auto;     }      .hero, .card {         padding: 23px;     }      h1 {         font-size: 29px;     }      .cards {         grid-template-columns: 1fr;     } } \</style>
+
+\</head>
+
+\<body>
+
+\<nav>     \<div class="logo">✦ NagarSetu\</div>     \<div>         \<a href="/">Home\</a>         \<a href="/dashboard/">Dashboard\</a>         \<a href="/discovery/">Discovery\</a>         \<a href="/about/">About\</a>         \<a href="/contact/">Contact\</a>     \</div> \</nav>
+
+\<div class="container">
+
+```
+<section class="hero">
+    <h1>✦ About NagarSetu</h1>
+    <p>
+        NagarSetu is a smart city service platform designed to connect
+        citizens with important public services through one digital platform.
+        It helps citizens explore services, report civic problems and
+        track their complaints.
+    </p>
+</section>
+
+<div class="cards">
+
+    <section class="card">
+        <h2>🎯 Our Mission</h2>
+        <p>
+            Our mission is to make public services more accessible,
+            transparent and convenient through digital technology.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>🌆 Our Vision</h2>
+        <p>
+            Our vision is to support smarter, cleaner and more connected
+            cities where citizens can easily access useful information
+            and services.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>💡 What We Offer</h2>
+        <p>
+            Government services, healthcare information, education
+            resources, emergency information, local businesses and
+            civic complaint management.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>🤝 Citizen First</h2>
+        <p>
+            NagarSetu focuses on citizen convenience by bringing
+            essential city resources and complaint services together.
+        </p>
+    </section>
+
+</div>
+```
+
+\</div>
+
+\<footer>     © 2026 NagarSetu | Smart City Services Platform \</footer>
+
+\</body> \</html>

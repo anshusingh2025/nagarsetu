@@ -1,0 +1,292 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Management | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: white;
+    background:
+        linear-gradient(rgba(20,25,32,.65),rgba(20,25,32,.75)),
+        url("{% static 'images/images2-bg.png' %}") center/cover fixed;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.glass {
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.navbar {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b9c5d3;
+}
+
+.heading {
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.stats {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.stats h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.staff-section {
+    padding: 25px;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #ffffff55;
+    background: #ffffff18;
+    color: white;
+    outline: none;
+}
+
+.search-form input::placeholder {
+    color: #ddd;
+}
+
+button, .back-link {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #cbd5e1;
+    color: #202832;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.staff-card {
+    padding: 20px;
+    margin-top: 15px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid #ffffff30;
+    border-radius: 14px;
+}
+
+.staff-card h3 {
+    margin-bottom: 12px;
+}
+
+.staff-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 12px;
+}
+
+.detail {
+    padding: 12px;
+    background: #ffffff12;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    margin-top: 20px;
+    background: #ffffff12;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #cbd5e1;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav class="navbar glass">
+    <div class="logo">Nagar<span>Setu</span></div>
+    <a class="back-link" href="{% url 'admin_dashboard' %}">
+        Back to Admin Dashboard
+    </a>
+</nav>
+
+<section class="heading glass">
+    <h1>👥 Department Staff Management</h1>
+    <p style="margin-top:10px;">
+        Manage department staff and their assignments.
+    </p>
+</section>
+
+<section class="stats glass">
+    <p>📋 Total Staff Members</p>
+    <h2>{{ total_staff }}</h2>
+</section>
+
+<div style="margin:20px 0;">
+    <a href="{% url 'admin_add_staff' %}" style="
+        display:inline-block;
+        padding:13px 22px;
+        border-radius:10px;
+        background:#cbd5e1;
+        color:#202832;
+        text-decoration:none;
+        font-weight:bold;
+    ">
+        + Add New Staff
+    </a>
+</div>
+<section class="staff-section glass">
+    <h2>🔍 Search Staff</h2>
+
+    <form method="GET" class="search-form">
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Search by username or department..."
+        >
+        <button type="submit">Search</button>
+        <a href="{% url 'admin_staff_management' %}" class="back-link">
+            Reset
+        </a>
+
+
+    </form>
+
+    <h2 style="margin-top:25px;">📋 Staff Members</h2>
+
+    {% for staff in staff_members %}
+    <div class="staff-card">
+        <h3>👤 {{ staff.user.username }}</h3>
+
+        <div class="staff-details">
+            <div class="detail">
+                <strong>Email</strong>
+                {{ staff.user.email|default:"Not provided" }}
+            </div>
+
+            <div class="detail">
+                <strong>Department</strong>
+                {{ staff.department.name }}
+            </div>
+
+            <div class="detail">
+                <strong>Designation</strong>
+                {{ staff.designation }}
+            </div>
+
+            <div class="detail">
+                <strong>Account Status</strong>
+                {% if staff.user.is_active %}
+                    Active
+                {% else %}
+                    Inactive
+                {% endif %}
+            </div>
+
+            <div class="detail">
+                <strong>Joined Date</strong>
+                {{ staff.created_at|date:"d M Y" }}
+            </div>
+        </div>
+        <div style="margin-top:18px;">
+    <a href="{% url 'admin_staff_details' staff.id %}"
+       class="action-btn"
+       style="
+           display:inline-block;
+           padding:11px 20px;
+           border-radius:10px;
+           background:linear-gradient(135deg,#a855f7,#4777ff);
+           color:white;
+           text-decoration:none;
+           font-weight:bold;
+       ">
+        👁️ View Details
+    </a>
+</div>
+    </div>
+
+    <form method="POST"
+      action="{% url 'admin_toggle_staff' staff.id %}">
+    {% csrf_token %}
+
+    <button type="submit">
+        {% if staff.user.is_active %}
+            Deactivate
+        {% else %}
+            Activate
+        {% endif %}
+    </button>
+</form>
+
+
+
+    {% empty %}
+    <div class="empty">
+        <h3>📭 No Staff Members Found</h3>
+        <p>No department staff records are available.</p>
+    </div>
+    {% endfor %}
+</section>
+
+<footer>
+    © 2026 NagarSetu | Smart City Governance Platform
+</footer>
+
+</div>
+</body>
+</html>

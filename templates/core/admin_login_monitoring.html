@@ -1,0 +1,797 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NagarSetu | Security Monitoring</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #f4ffff;
+    min-height: 100vh;
+
+    /* CYBERSECURITY BACKGROUND IMAGE */
+    background:
+        linear-gradient(
+            120deg,
+            rgba(2, 10, 20, .76),
+            rgba(0, 35, 42, .70),
+            rgba(2, 10, 20, .78)
+        ),
+        url("{% static 'images/security-bg.png' %}");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.page {
+    max-width: 1500px;
+    margin: auto;
+    padding: 28px;
+}
+
+/* GLASS EFFECT */
+.glass {
+    background: rgba(8, 25, 38, .58);
+    border: 1px solid rgba(70, 240, 218, .40);
+    border-radius: 22px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, .35),
+        inset 0 0 20px rgba(40, 230, 205, .06);
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #20eac5;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: #eaffff;
+    padding: 11px 19px;
+    border: 1px solid #19dcbf;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.nav-btn:hover {
+    background: #12d9b8;
+    color: #001b20;
+    box-shadow: 0 0 20px #12d9b8;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.hero-icon {
+    font-size: 58px;
+    color: #20edc6;
+    text-shadow: 0 0 25px #00e9bd;
+}
+
+.hero h1 {
+    font-size: clamp(26px, 4vw, 39px);
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #20eac5;
+}
+
+.hero p {
+    color: #c4dce3;
+    line-height: 1.6;
+}
+
+/* STAT CARDS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 28px;
+    min-height: 155px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 28px rgba(20, 235, 200, .22);
+}
+
+.stat-card p {
+    color: #c6dce2;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 42px;
+}
+
+.total {
+    border-color: rgba(75, 180, 255, .65);
+}
+
+.success {
+    border-color: rgba(20, 235, 150, .65);
+}
+
+.failed {
+    border-color: rgba(255, 90, 110, .65);
+}
+
+.total h2 {
+    color: #61baff;
+}
+
+.success h2 {
+    color: #29efaa;
+}
+
+.failed h2 {
+    color: #ff7187;
+}
+
+/* TABLE */
+.table-panel {
+    padding: 27px;
+    overflow: hidden;
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.table-heading h2 {
+    font-size: 23px;
+}
+
+.table-heading h2 span {
+    color: #20eac5;
+}
+
+.badge {
+    color: #b9fff1;
+    border: 1px solid rgba(32, 234, 197, .45);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+thead {
+    background: rgba(20, 105, 116, .50);
+}
+
+th {
+    text-align: left;
+    padding: 17px;
+    color: #eaffff;
+    font-size: 14px;
+}
+
+td {
+    padding: 17px;
+    border-bottom: 1px solid rgba(200, 240, 240, .13);
+    color: #e3f1f3;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: .25s;
+}
+
+tbody tr:hover {
+    background: rgba(24, 220, 190, .09);
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-success {
+    color: #39ffb4;
+    background: rgba(0, 220, 130, .13);
+    border: 1px solid rgba(0, 240, 150, .45);
+}
+
+.status-failed {
+    color: #ff8292;
+    background: rgba(255, 65, 90, .13);
+    border: 1px solid rgba(255, 85, 105, .45);
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #bdd4d9;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 25px;
+    padding: 20px;
+    text-align: center;
+    color: #bdd5d9;
+    font-size: 14px;
+}
+
+.footer span {
+    color: #20eac5;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media(max-width: 750px) {
+    .page {
+        padding: 14px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 22px;
+        align-items: flex-start;
+    }
+
+    .hero-icon {
+        font-size: 38px;
+    }
+
+    .table-panel {
+        padding: 16px;
+    }
+
+    .table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- NAVBAR -->
+    <header class="navbar glass">
+        <div class="logo">
+            Nagar<span>Setu</span>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="nav-btn">
+            ← Admin Dashboard
+        </a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero glass">
+
+        <div class="hero-icon">🛡️</div>
+
+        <div>
+            <h1>
+                Admin <span>Login Monitoring</span>
+            </h1>
+
+            <p>
+                Advanced security monitoring system.
+                Track login activities and monitor account access.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card total glass">
+            <p>📊 Total Login Attempts</p>
+            <h2>{{ total_attempts }}</h2>
+        </div>
+
+        <div class="stat-card success glass">
+            <p>✓ Successful Logins</p>
+            <h2>{{ successful_logins }}</h2>
+        </div>
+
+        <div class="stat-card failed glass">
+            <p>✕ Failed Logins</p>
+            <h2>{{ failed_logins }}</h2>
+        </div>
+
+    </section>
+
+
+<!-- ADVANCED SECURITY INSIGHTS -->
+
+<section class="stats-grid" style="margin-bottom:28px;">
+
+    <div class="stat-card glass">
+        <h3>🟢 Login Success Rate</h3>
+        <h1 style="color:#12d9b8;">
+            {{ login_success_rate }}%
+        </h1>
+        <p>Successful login percentage</p>
+    </div>
+
+    <div class="stat-card glass">
+        <h3>🔴 Login Failure Rate</h3>
+        <h1 style="color:#ff6262;">
+            {{ login_failure_rate }}%
+        </h1>
+        <p>Failed login percentage</p>
+    </div>
+
+    <div class="stat-card glass">
+        <h3>🔐 Total Login Attempts</h3>
+        <h1 style="color:#8fffe6;">
+            {{ total_attempts }}
+        </h1>
+        <p>Total recorded login activity</p>
+    </div>
+
+</section>
+
+
+
+<!-- DATE-WISE LOGIN FILTER -->
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2>📅 Date-wise Login Reports</h2>
+    </div>
+
+    <form method="GET" style="
+        display:flex;
+        flex-wrap:wrap;
+        gap:15px;
+        align-items:end;
+    ">
+
+        <div>
+            <label>Start Date</label><br>
+            <input type="date" name="start_date"
+                   value="{{ start_date }}"
+                   style="padding:11px; border-radius:9px; margin-top:7px;">
+        </div>
+
+        <div>
+            <label>End Date</label><br>
+            <input type="date" name="end_date"
+                   value="{{ end_date }}"
+                   style="padding:11px; border-radius:9px; margin-top:7px;">
+        </div>
+
+        <button type="submit" style="
+            padding:12px 20px;
+            border:0;
+            border-radius:10px;
+            background:#12d9b8;
+            color:#00251f;
+            font-weight:bold;
+            cursor:pointer;
+        ">Apply Filter</button>
+
+        <a href="{% url 'admin_login_monitoring' %}"
+           style="color:#8fffe6; padding:10px;">
+            Reset
+        </a>
+
+        <a href="{% url 'export_login_excel' %}?start_date={{ start_date }}&end_date={{ end_date }}"
+   class="export-btn">
+   📊 Download Excel
+</a>
+
+<a href="{% url 'export_login_pdf' %}?start_date={{ start_date }}&end_date={{ end_date }}"
+   class="export-btn">
+   📄 Download PDF
+</a>
+
+    </form>
+</section>
+
+
+
+<!-- LOGIN ANALYTICS CHART -->
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2><span>📊</span> Login Analytics</h2>
+        <div class="badge">Security Overview</div>
+    </div>
+
+    {% for item in login_analytics %}
+    <div style="margin:22px 0;">
+
+        <div style="display:flex; justify-content:space-between; margin-bottom:9px;">
+            <strong>{{ item.label }}</strong>
+            <strong>{{ item.count }}</strong>
+        </div>
+
+        <div style="height:13px; background:rgba(255,255,255,.12); border-radius:20px; overflow:hidden;">
+            <div style="
+                height:100%;
+                width:{% if total_attempts %}{% widthratio item.count total_attempts 100 %}{% else %}0{% endif %}%;
+                background:linear-gradient(90deg,#00bfa5,#48f5c5);
+                border-radius:20px;
+                box-shadow:0 0 12px #00d9b5;
+            "></div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+
+</section>
+
+<!-- DAILY LOGIN TRENDS -->
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2>📈 Daily Login Trends</h2>
+        <p>Successful and failed login attempts by date</p>
+    </div>
+
+    {% for item in daily_login_trends %}
+
+    <div style="margin-bottom:22px;">
+
+        <strong>
+            {{ item.login_date|date:"d M Y" }}
+        </strong>
+
+        <p style="color:#8fffe6; margin:8px 0;">
+            Successful: {{ item.successful }}
+        </p>
+
+        <div style="background:#18383d; height:12px; border-radius:20px;">
+            <div style="
+                width:{% widthratio item.successful total_attempts 100 %}%;
+                height:12px;
+                background:#12d9b8;
+                border-radius:20px;">
+            </div>
+        </div>
+
+        <p style="color:#ff9b9b; margin:8px 0;">
+            Failed: {{ item.failed }}
+        </p>
+
+        <div style="background:#18383d; height:12px; border-radius:20px;">
+            <div style="
+                width:{% widthratio item.failed total_attempts 100 %}%;
+                height:12px;
+                background:#ff6262;
+                border-radius:20px;">
+            </div>
+        </div>
+
+    </div>
+
+    {% empty %}
+        <p>No daily login data available.</p>
+    {% endfor %}
+
+</section>
+
+
+<!-- MONTHLY SECURITY REPORT -->
+
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2>📅 Monthly Security Report</h2>
+        <p>Month-wise login activity and security overview</p>
+    </div>
+
+    <div style="overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse;">
+
+            <thead>
+                <tr>
+                    <th style="padding:14px;">Month</th>
+                    <th style="padding:14px;">Successful</th>
+                    <th style="padding:14px;">Failed</th>
+                    <th style="padding:14px;">Total Attempts</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in monthly_security_report %}
+                <tr>
+                    <td style="padding:14px;">
+                        {{ item.month|date:"F Y" }}
+                    </td>
+
+                    <td style="padding:14px; color:#12d9b8;">
+                        {{ item.successful }}
+                    </td>
+
+                    <td style="padding:14px; color:#ff6262;">
+                        {{ item.failed }}
+                    </td>
+
+                    <td style="padding:14px;">
+                        {{ item.total }}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding:18px; text-align:center;">
+                        No monthly security data available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+    <div style="
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:22px;
+">
+
+    <a href="{% url 'export_monthly_security_excel' %}"
+       class="export-btn">
+        📊 Download Monthly Excel
+    </a>
+
+    <a href="{% url 'export_monthly_security_pdf' %}"
+       class="export-btn">
+        📄 Download Monthly PDF
+    </a>
+
+</div>
+
+</section>
+
+
+
+<!-- SUSPICIOUS LOGIN DETECTION -->
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2><span>🚨</span> Suspicious Login Detection</h2>
+        <div class="badge">Security Monitoring</div>
+    </div>
+
+    {% for item in suspicious_logins %}
+
+    <div style="
+        padding:18px;
+        margin-bottom:12px;
+        border:1px solid rgba(255,90,110,.5);
+        background:rgba(255,65,90,.09);
+        border-radius:15px;
+    ">
+
+        <strong style="color:#ff8192;">
+            ⚠ Suspicious Login Activity
+        </strong>
+
+        <p style="margin-top:10px;">
+            Username: {{ item.username }}
+        </p>
+
+        <p style="margin-top:7px;">
+            Failed Attempts:
+            <strong style="color:#ff7187;">
+                {{ item.failed_count }}
+            </strong>
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p style="padding:18px; color:#39ffb4;">
+        ✓ No suspicious login activity detected.
+    </p>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- FAILED LOGIN ALERTS -->
+<section class="table-panel glass" style="margin-bottom:28px;">
+
+    <div class="table-heading">
+        <h2><span>🚨</span> Failed Login Alerts</h2>
+        <div class="badge">Recent Security Activity</div>
+    </div>
+
+    <div style="
+        padding:20px;
+        border:1px solid rgba(255,90,110,.45);
+        background:rgba(255,65,90,.09);
+        border-radius:15px;
+        margin-bottom:20px;
+    ">
+        <p style="color:#ff9aa8;">Total Failed Login Attempts</p>
+        <h2 style="color:#ff7187; font-size:35px;">
+            {{ failed_login_alerts }}
+        </h2>
+    </div>
+
+    {% for attempt in recent_failed_logins %}
+    <div style="
+        padding:14px;
+        margin-bottom:10px;
+        border-bottom:1px solid rgba(255,255,255,.12);
+    ">
+        <strong style="color:#ff8292;">⚠ Failed Login</strong>
+        <p style="margin-top:7px;">Username: {{ attempt.username }}</p>
+        <small style="color:#bdd5d9;">
+            {{ attempt.attempted_at|date:"d M Y, h:i A" }}
+        </small>
+    </div>
+    {% empty %}
+    <p style="color:#39ffb4; padding:15px;">
+        ✓ No failed login attempts recorded.
+    </p>
+    {% endfor %}
+
+</section>
+
+
+    <!-- LOGIN ACTIVITY TABLE -->
+    <section class="table-panel glass">
+
+        <div class="table-heading">
+
+            <h2>
+                <span>▤</span>
+                Recent Login Attempts
+            </h2>
+
+            <div class="badge">
+                Latest 50 Records
+            </div>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>Login Status</th>
+                        <th>Attempt Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for attempt in attempts %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ attempt.username }}</td>
+
+                        <td>
+                            {% if attempt.successful %}
+
+                                <span class="status status-success">
+                                    ✓ Successful
+                                </span>
+
+                            {% else %}
+
+                                <span class="status status-failed">
+                                    ✕ Failed
+                                </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ attempt.attempted_at|date:"d M Y, h:i A" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No login activity recorded yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer glass">
+        🛡️ NagarSetu |
+        <span>Secure. Smart. Connected.</span>
+    </footer>
+
+</div>
+
+</body>
+</html>

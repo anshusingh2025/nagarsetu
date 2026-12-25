@@ -1,0 +1,463 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government Services | NagarSetu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071c36, #075b70, #0a8c91);
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.09);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #53f0db;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #53f0db;
+}
+
+.back-btn {
+    padding: 9px 18px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 25px;
+}
+
+/* HERO */
+.hero {
+    min-height: 390px;
+    margin: 35px 7%;
+    border-radius: 25px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, rgba(3,20,42,.92), rgba(3,40,57,.45)),
+    url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1500&q=85");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(83,240,219,.18);
+    color: #75ffea;
+    border: 1px solid rgba(83,240,219,.4);
+    padding: 8px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #53f0db;
+}
+
+.hero p {
+    color: #e2f4f8;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* MAIN */
+.container {
+    padding: 15px 7% 65px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #c5e7eb;
+    font-size: 13px;
+}
+
+/* SEARCH */
+.search-box {
+    max-width: 550px;
+    margin: 0 auto 35px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: 30px;
+    outline: none;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.13);
+    color: white;
+    backdrop-filter: blur(15px);
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #d0e9ed;
+}
+
+/* CARDS */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 20px;
+    padding: 25px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    background: rgba(255,255,255,.20);
+    border-color: #66f4df;
+    box-shadow: 0 15px 35px rgba(0,0,0,.23);
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    font-size: 28px;
+    background: rgba(83,240,219,.17);
+    border: 1px solid rgba(83,240,219,.35);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #d4e9ed;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.service-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 19px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #53f0db, #27b9c6);
+    color: #062b3a;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.service-btn:hover {
+    background: white;
+    transform: scale(1.04);
+}
+
+.no-result {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: #d4e9ed;
+}
+
+/* INFO */
+.info-box {
+    margin-top: 45px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.2);
+    text-align: center;
+}
+
+.info-box h3 {
+    color: #65f5df;
+    margin-bottom: 10px;
+}
+
+.info-box p {
+    color: #d4e9ed;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(0,0,0,.18);
+    color: #c5e7eb;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .navbar {
+        padding: 16px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        margin: 20px 5%;
+        padding: 30px 22px;
+        min-height: 330px;
+    }
+
+    .container {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+
+    <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'logout' %}" class="back-btn">Logout</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">🇮🇳 DIGITAL INDIA • PUBLIC SERVICES</span>
+
+        <h1>
+            Government Services<br>
+            <span>Made Simple.</span>
+        </h1>
+
+        <p>
+            Access important government services and official portals
+            from one convenient place. Explore identity services,
+            certificates, welfare schemes and more.
+        </p>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Explore Government Services</h2>
+        <p>Find the government service you are looking for.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" id="serviceSearch"
+        placeholder="🔍 Search Aadhaar, PAN, Voter ID, Ration Card...">
+    </div>
+
+    <!-- SERVICE CARDS -->
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card">
+            <div class="service-icon">🪪</div>
+            <h3>Aadhaar Services</h3>
+            <p>Visit the official UIDAI portal for Aadhaar-related information and services.</p>
+            <a href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💳</div>
+            <h3>PAN Card</h3>
+            <p>Access the Income Tax Department portal for PAN-related services and information.</p>
+            <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🗳️</div>
+            <h3>Voter ID</h3>
+            <p>Find voter registration, electoral information and related services.</p>
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🍚</div>
+            <h3>Ration Card</h3>
+            <p>Explore food security and ration card information through the national portal.</p>
+            <a href="https://nfsa.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📜</div>
+            <h3>Birth Certificate</h3>
+            <p>Find information about birth registration and certificate services.</p>
+            <a href="https://crsorgi.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">⚰️</div>
+            <h3>Death Certificate</h3>
+            <p>Find official information about death registration and certificate services.</p>
+            <a href="https://crsorgi.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💰</div>
+            <h3>Income Certificate</h3>
+            <p>Explore income certificate application information through your state service portal.</p>
+            <a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">UP Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📄</div>
+            <h3>Caste Certificate</h3>
+            <p>Find information about caste certificate services and state-level applications.</p>
+            <a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">UP Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Domicile Certificate</h3>
+            <p>Explore residence and domicile certificate information through the state portal.</p>
+            <a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">UP Portal ↗</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏛️</div>
+            <h3>Government Schemes</h3>
+            <p>Discover government schemes, benefits and official public information.</p>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer" class="service-btn">Visit Portal ↗</a>
+        </div>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+        No matching services found. Try another keyword.
+    </div>
+
+    <!-- INFORMATION -->
+    <div class="info-box">
+        <h3>🔐 Important Information</h3>
+        <p>
+            NagarSetu provides links to official government portals for your convenience.
+            Applications, eligibility, documents and fees are determined by the respective
+            government departments. Always verify details on the official portal.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 NagarSetu | Connecting Citizens with Public Services 🇮🇳
+</footer>
+
+<!-- SEARCH JAVASCRIPT -->
+<script>
+const searchInput = document.getElementById("serviceSearch");
+const cards = document.querySelectorAll(".service-card");
+const noResult = document.getElementById("noResult");
+
+searchInput.addEventListener("input", function() {
+    const searchValue = this.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+        const cardText = card.innerText.toLowerCase();
+
+        if (cardText.includes(searchValue)) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noResult.style.display = visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,422 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: white;
+    position: relative;
+    background: #252a32;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            rgba(15,20,28,.35),
+            rgba(15,20,28,.50)
+        ),
+        url("{% static 'images/images2-bg.png' %}");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.navbar, .heading, .stat-card, .complaint-card {
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.navbar {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #b9c5d3;
+}
+
+.heading {
+    padding: 28px;
+    margin: 25px 0;
+}
+
+.heading h1 {
+    margin-bottom: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    padding: 23px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+}
+
+.complaint-card {
+    padding: 23px;
+    margin-bottom: 18px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.detail {
+    padding: 13px;
+    background: rgba(255,255,255,.08);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 7px;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    margin-top: 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.17);
+}
+
+.status-form {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status-form select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.15);
+    color: white;
+    min-width: 180px;
+    outline: none;
+}
+
+.status-form select option {
+    background: #252a32;
+    color: white;
+}
+
+.status-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #cbd5e1;
+    color: #202832;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.status-form button:hover {
+    background: white;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,.1);
+    border-radius: 18px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #c5cbd3;
+}
+
+
+.progress-section {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+}
+
+.progress-section textarea {
+    width: 100%;
+    min-height: 90px;
+    margin: 12px 0;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.12);
+    color: white;
+    resize: vertical;
+}
+
+.progress-section textarea::placeholder {
+    color: #d1d5db;
+}
+
+.progress-section button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #cbd5e1;
+    color: #202832;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.history-item {
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.09);
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+
+    <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+        <div>Staff Dashboard</div>
+
+        <a href="{% url 'logout' %}" style="
+            text-decoration:none;
+            padding:11px 20px;
+            border-radius:10px;
+            background:rgba(255,255,255,.18);
+            border:1px solid rgba(255,255,255,.3);
+            color:white;
+            font-weight:bold;
+        ">
+            Logout ↗
+        </a>
+    </div>
+</nav>
+{% if messages %}
+    {% for message in messages %}
+        <div style="
+            padding: 14px 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.25);
+            backdrop-filter: blur(12px);
+            color: white;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<section class="heading">
+    <h1>🏢 Welcome, {{ request.user.username }}</h1>
+    <p>Department: {{ department.name }}</p>
+    <p style="margin-top:8px;">Designation: {{ staff.designation }}</p>
+</section>
+
+<div class="stats">
+    <div class="stat-card">
+        📋 Total Complaints
+        <h2>{{ total_complaints }}</h2>
+    </div>
+
+    <div class="stat-card">
+        ⏳ Pending
+        <h2>{{ pending }}</h2>
+    </div>
+
+    <div class="stat-card">
+        🔄 In Progress
+        <h2>{{ in_progress }}</h2>
+    </div>
+
+    <div class="stat-card">
+        ✅ Resolved
+        <h2>{{ resolved }}</h2>
+    </div>
+</div>
+
+<h2 class="section-title">📊 Department Complaints</h2>
+
+{% for complaint in complaints %}
+<div class="complaint-card">
+
+    <h3>📋 {{ complaint.title }}</h3>
+
+    <span class="status">{{ complaint.status }}</span>
+
+    <div class="details">
+        <div class="detail">
+            <strong>Complaint ID</strong>
+            {{ complaint.complaint_id }}
+        </div>
+
+        <div class="detail">
+            <strong>Citizen Name</strong>
+            {{ complaint.full_name }}
+        </div>
+
+        <div class="detail">
+            <strong>Category</strong>
+            {{ complaint.category }}
+        </div>
+
+        <div class="detail">
+            <strong>Location</strong>
+            {{ complaint.location }}
+        </div>
+
+        <div class="detail">
+            <strong>Date</strong>
+            {{ complaint.created_at|date:"d M Y" }}
+        </div>
+    </div>
+
+    <p style="margin-top:16px;">
+        <strong>Description:</strong>
+        {{ complaint.description }}
+    </p>
+
+    <form method="POST"
+      action="{% url 'update_department_complaint_status' complaint.complaint_id %}"
+      class="status-form">
+
+    {% csrf_token %}
+
+    <select name="status" required>
+        <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>
+            In Progress
+        </option>
+
+        <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>
+            Resolved
+        </option>
+    </select>
+
+    <button type="submit">Update Status</button>
+
+</form>
+
+<div class="progress-section">
+
+    <h3>📝 Work Progress Update</h3>
+
+    <form method="POST"
+          action="{% url 'staff_update_complaint_progress' complaint.id %}">
+
+        {% csrf_token %}
+
+        <select name="status" required>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+
+        <textarea
+            name="remarks"
+            placeholder="Enter work progress details..."
+            required></textarea>
+
+        <button type="submit">
+            Submit Progress Update
+        </button>
+
+    </form>
+
+    <h3 style="margin-top:22px;">📜 Progress History</h3>
+
+    {% for update in complaint.progress_updates.all %}
+        <div class="history-item">
+            <strong>{{ update.status }}</strong>
+            <p style="margin-top:8px;">{{ update.remarks }}</p>
+            <small>
+                Updated by {{ update.staff.username }}
+                | {{ update.created_at|date:"d M Y, h:i A" }}
+            </small>
+        </div>
+    {% empty %}
+        <p style="margin-top:12px;">No progress updates yet.</p>
+    {% endfor %}
+
+</div>
+
+
+</div>
+
+{% empty %}
+<div class="empty">
+    <h3>📭 No Complaints Found</h3>
+    <p>Currently no complaints are assigned to your department.</p>
+</div>
+{% endfor %}
+
+<footer>
+    © 2026 NagarSetu | Smart City Governance Platform
+</footer>
+
+</div>
+</body>
+</html>

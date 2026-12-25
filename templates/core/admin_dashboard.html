@@ -1,0 +1,1150 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu - Admin Analytics</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(5,15,40,.55),rgba(10,20,55,.65)),
+        url("{% static 'images/city-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.25);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #65e6ff;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#a855f7,#6366f1);
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.heading {
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.25);
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+.heading p {
+    color: #e0eaff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 27px;
+    min-height: 160px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.28);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.23);
+}
+
+.stat-card .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #e0eaff;
+}
+
+.stat-card h2 {
+    font-size: 35px;
+    margin-top: 8px;
+}
+
+.users { border-left: 4px solid #65e6ff; }
+.total { border-left: 4px solid #c084fc; }
+.pending { border-left: 4px solid #fbbf24; }
+.progress { border-left: 4px solid #fb923c; }
+.resolved { border-left: 4px solid #4ade80; }
+
+.section-title {
+    margin: 35px 0 20px;
+    font-size: 23px;
+}
+
+.summary {
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    gap: 15px;
+}
+
+.bar {
+    width: 65%;
+    height: 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.18);
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.pending-fill { background: #fbbf24; }
+.progress-fill { background: #fb923c; }
+.resolved-fill { background: #4ade80; }
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #e0eaff;
+}
+
+@media(max-width:750px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 23px;
+    }
+
+    .summary-row {
+        flex-wrap: wrap;
+    }
+
+    .bar {
+        width: 100%;
+    }
+}
+
+/* RECENT COMPLAINTS TABLE */
+
+.complaints-section {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.25);
+    overflow-x: auto;
+}
+
+.complaints-section h2 {
+    margin-bottom: 20px;
+}
+
+.complaint-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.complaint-table th,
+.complaint-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    font-size: 14px;
+}
+
+.complaint-table th {
+    color: #65e6ff;
+    background: rgba(255,255,255,.10);
+}
+
+.complaint-table tr:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: rgba(255,255,255,.18);
+}
+
+.status-pending { color: #ffd166; }
+.status-progress { color: #ffb078; }
+.status-resolved { color: #7dffb0; }
+
+.view-btn {
+    color: white;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#a855f7,#6366f1);
+    white-space: nowrap;
+}
+
+/* COMPLAINT ANALYTICS CHART */
+
+.analytics-chart {
+    margin-top: 30px;
+    padding: 28px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.analytics-chart h2 {
+    margin-bottom: 25px;
+}
+
+.chart-row {
+    margin-bottom: 22px;
+}
+
+.chart-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    gap: 10px;
+}
+
+.chart-track {
+    height: 17px;
+    width: 100%;
+    background: rgba(255,255,255,.17);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.chart-pending {
+    background: #fbbf24;
+}
+
+.chart-progress {
+    background: #fb923c;
+}
+
+.chart-resolved {
+    background: #4ade80;
+}
+
+/* USER MANAGEMENT GLASS SECTION */
+
+.user-management {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(145,90,220,.22),
+        rgba(255,120,190,.16),
+        rgba(255,210,130,.12)
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    overflow-x: auto;
+}
+
+.user-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.user-heading h2 {
+    font-size: 23px;
+}
+
+.user-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.user-table th,
+.user-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    font-size: 14px;
+}
+
+.user-table th {
+    color: #f0caff;
+    background: rgba(170,100,230,.2);
+}
+
+.user-table tr:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.user-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(60,220,150,.2);
+    color: #8affc2;
+}
+
+.inactive-status {
+    background: rgba(255,100,120,.2);
+    color: #ffb0bd;
+}
+
+.profile-btn {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(135deg,#a855f7,#ec4899);
+    transition: .3s;
+}
+
+.profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200,100,255,.35);
+}
+
+/* USER SEARCH BAR */
+
+.user-search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.user-search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.3);
+    outline: none;
+    color: white;
+    background: rgba(255,255,255,.13);
+    font-size: 14px;
+}
+
+.user-search-form input::placeholder {
+    color: #eee;
+}
+
+.user-search-form button,
+.user-search-form a {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg,#a855f7,#ec4899);
+}
+
+.user-search-form button:hover,
+.user-search-form a:hover {
+    opacity: .85;
+}
+
+
+/* GREY SILVER FEEDBACK ANALYTICS */
+
+.feedback-section {
+    margin-top: 30px;
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(225,228,233,.20),
+        rgba(145,151,160,.17)
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,.32);
+    box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+.feedback-section h2 {
+    margin-bottom: 22px;
+    color: #f4f4f4;
+}
+
+.feedback-stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.feedback-card {
+    padding: 23px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    transition: .3s;
+}
+
+.feedback-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.23);
+}
+
+.feedback-card p {
+    color: #dedede;
+    font-size: 14px;
+}
+
+.feedback-card h3 {
+    font-size: 30px;
+    margin-top: 9px;
+    color: white;
+}
+
+.rating-breakdown {
+    padding: 22px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    margin-bottom: 25px;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.rating-row span {
+    min-width: 115px;
+    color: #eeeeee;
+}
+
+.rating-bar {
+    flex: 1;
+    height: 11px;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rating-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#aeb4bd,#f1f1f1);
+    border-radius: 20px;
+}
+
+.feedback-table-wrapper {
+    overflow-x: auto;
+}
+
+.feedback-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.feedback-table th,
+.feedback-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    font-size: 14px;
+}
+
+.feedback-table th {
+    color: #f1f1f1;
+    background: rgba(255,255,255,.13);
+}
+
+.feedback-table tr:hover {
+    background: rgba(255,255,255,.10);
+}
+
+.feedback-empty {
+    text-align: center;
+    padding: 25px;
+    color: #ddd;
+}
+
+@media(max-width:600px) {
+    .feedback-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-section {
+        padding: 18px;
+    }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+    <a href="{% url 'dashboard' %}">User Dashboard</a>
+
+    <a href="{% url 'admin_security_audit_logs' %}">
+        🛡️ Security Audit Logs
+    </a>
+
+    <a href="{% url 'admin_staff_management' %}">
+    👥 Staff Management
+</a>
+</nav>
+
+<div class="container">
+
+    <section class="heading">
+        <h1>📊 Admin Analytics Dashboard</h1>
+        <p>Monitor users, complaints and city service performance.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card users">
+            <div class="icon">👥</div>
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card total">
+            <div class="icon">📢</div>
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="stat-card pending">
+            <div class="icon">⏳</div>
+            <h3>Pending Complaints</h3>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="stat-card progress">
+            <div class="icon">🔄</div>
+            <h3>In Progress</h3>
+            <h2>{{ progress_complaints }}</h2>
+        </div>
+
+        <div class="stat-card resolved">
+            <div class="icon">✅</div>
+            <h3>Resolved Complaints</h3>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">📈 Complaint Status Overview</h2>
+
+    <section class="summary">
+
+        <div class="summary-row">
+            <span>Pending ({{ pending_complaints }})</span>
+            <div class="bar">
+                <div class="fill pending-fill"
+                     style="width:{% if total_complaints %}{% widthratio pending_complaints total_complaints 100 %}{% else %}0{% endif %}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-row">
+            <span>In Progress ({{ progress_complaints }})</span>
+            <div class="bar">
+                <div class="fill progress-fill"
+                     style="width:{% if total_complaints %}{% widthratio progress_complaints total_complaints 100 %}{% else %}0{% endif %}%">
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-row">
+            <span>Resolved ({{ resolved_complaints }})</span>
+            <div class="bar">
+                <div class="fill resolved-fill"
+                     style="width:{% if total_complaints %}{% widthratio resolved_complaints total_complaints 100 %}{% else %}0{% endif %}%">
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<section class="complaints-section">
+
+    <h2>📋 Recent Complaints</h2>
+
+    <table class="complaint-table">
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for complaint in recent_complaints %}
+
+            <tr>
+                <td>{{ complaint.title }}</td>
+                <td>{{ complaint.full_name }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.location }}</td>
+
+                <td>
+                    <span class="status
+                    {% if complaint.status == 'Pending' %}status-pending
+                    {% elif complaint.status == 'In Progress' %}status-progress
+                    {% else %}status-resolved{% endif %}">
+                        {{ complaint.status }}
+                    </span>
+                </td>
+
+                <td>{{ complaint.created_at|date:"d M Y" }}</td>
+
+                <td>
+                    <a class="view-btn"
+                       href="{% url 'admin:core_complaint_change' complaint.pk %}">
+                       View
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No complaints found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<section class="analytics-chart">
+
+    <h2>📊 Complaint Analytics</h2>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>⏳ Pending</span>
+            <strong>{{ complaint_chart.pending }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-pending"
+                 style="width:{% if total_complaints %}{% widthratio complaint_chart.pending total_complaints 100 %}{% else %}0{% endif %}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>🔄 In Progress</span>
+            <strong>{{ complaint_chart.progress }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-progress"
+                 style="width:{% if total_complaints %}{% widthratio complaint_chart.progress total_complaints 100 %}{% else %}0{% endif %}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>✅ Resolved</span>
+            <strong>{{ complaint_chart.resolved }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-resolved"
+                 style="width:{% if total_complaints %}{% widthratio complaint_chart.resolved total_complaints 100 %}{% else %}0{% endif %}%">
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- MONTHLY ANALYTICS -->
+<section class="analytics-chart">
+
+    <h2>📈 Monthly Complaints Report</h2>
+
+    {% for item in monthly_complaints %}
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>{{ item.month|date:"M Y" }}</span>
+            <strong>{{ item.total }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-resolved"
+                 style="width:{% widthratio item.total total_complaints 100 %}%">
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No monthly complaint data available.</p>
+    {% endfor %}
+
+</section>
+
+<section class="analytics-chart">
+
+    <h2>👥 Monthly User Registrations</h2>
+
+    {% for item in monthly_users %}
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>{{ item.month|date:"M Y" }}</span>
+            <strong>{{ item.total }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-progress"
+                 style="width:{% widthratio item.total total_users 100 %}%">
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No monthly user data available.</p>
+    {% endfor %}
+
+</section>
+
+
+
+<!-- CATEGORY WISE COMPLAINT ANALYTICS -->
+<section class="analytics-chart">
+
+    <h2>📊 Category-wise Complaints</h2>
+
+    {% for item in category_complaints %}
+    <div class="chart-row">
+
+        <div class="chart-info">
+            <span>{{ item.category }}</span>
+            <strong>{{ item.total }}</strong>
+        </div>
+
+        <div class="chart-track">
+            <div class="chart-fill chart-resolved"
+                 style="width:{% widthratio item.total total_complaints 100 %}%">
+            </div>
+        </div>
+
+    </div>
+    {% empty %}
+    <p>No category data available.</p>
+    {% endfor %}
+
+</section>
+
+
+
+<!-- TOP CATEGORY PERFORMANCE INSIGHTS -->
+<section class="analytics-chart">
+
+    <h2>🏆 Top Complaint Categories & Performance Insights</h2>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+
+            <thead>
+                <tr>
+                    <th style="padding:12px;">Category</th>
+                    <th style="padding:12px;">Total</th>
+                    <th style="padding:12px;">Resolved</th>
+                    <th style="padding:12px;">Pending</th>
+                    <th style="padding:12px;">In Progress</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in category_complaints %}
+                <tr>
+                    <td style="padding:12px;">{{ item.category }}</td>
+                    <td style="padding:12px;">{{ item.total }}</td>
+                    <td style="padding:12px;">{{ item.resolved }}</td>
+                    <td style="padding:12px;">{{ item.pending }}</td>
+                    <td style="padding:12px;">{{ item.in_progress }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="padding:12px;">
+                        No performance data available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+
+<!-- COMPLAINT RESOLUTION RATE -->
+<section class="analytics-chart resolution-section">
+
+    <h2>📈 Complaint Resolution Rate</h2>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>Resolved Complaints</span>
+            <strong>{{ resolved_percentage }}%</strong>
+        </div>
+        <div class="chart-track">
+            <div class="chart-fill chart-resolved"
+                 style="width: {{ resolved_percentage }}%;">
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>Pending Complaints</span>
+            <strong>{{ pending_percentage }}%</strong>
+        </div>
+        <div class="chart-track">
+            <div class="chart-fill chart-pending"
+                 style="width: {{ pending_percentage }}%;">
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-row">
+        <div class="chart-info">
+            <span>In Progress Complaints</span>
+            <strong>{{ progress_percentage }}%</strong>
+        </div>
+        <div class="chart-track">
+            <div class="chart-fill chart-progress"
+                 style="width: {{ progress_percentage }}%;">
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="feedback-section">
+
+    <h2>⭐ Feedback & Rating Analytics</h2>
+
+    <div class="feedback-stats">
+
+        <div class="feedback-card">
+            <p>📝 Total Feedback</p>
+            <h3>{{ total_feedback }}</h3>
+        </div>
+
+        <div class="feedback-card">
+            <p>⭐ Average Rating</p>
+            <h3>{{ average_rating }} / 5</h3>
+        </div>
+
+    </div>
+
+    <div class="rating-breakdown">
+
+        <h3 style="margin-bottom:20px;">Rating Breakdown</h3>
+
+        {% for stars, count in rating_counts %}
+        <div class="rating-row">
+
+            <span>{{ stars }} ⭐ ({{ count }})</span>
+
+            <div class="rating-bar">
+                <div class="rating-fill"
+                     style="width:{% if total_feedback %}{% widthratio count total_feedback 100 %}{% else %}0{% endif %}%">
+                </div>
+            </div>
+
+            <strong>{{ count }}</strong>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <h3 style="margin-bottom:18px;">💬 Recent User Feedback</h3>
+
+    <div class="feedback-table-wrapper">
+
+        <table class="feedback-table">
+
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Complaint</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for feedback in recent_feedback %}
+
+                <tr>
+                    <td>{{ feedback.complaint.user.username }}</td>
+
+                    <td>{{ feedback.complaint.title }}</td>
+
+                    <td>{{ feedback.rating }} ⭐</td>
+
+                    <td>
+                        {{ feedback.comment|default:"No comment" }}
+                    </td>
+
+                    <td>{{ feedback.created_at|date:"d M Y" }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="feedback-empty">
+                        No feedback submitted yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="user-management">
+
+
+        <div class="user-heading">
+    <div>
+        <h2>👥 User Management</h2>
+        <span>Registered NagarSetu Users</span>
+    </div>
+
+    <a href="{% url 'admin_users' %}"
+       class="profile-btn">
+        Manage All Users →
+    </a>
+
+    <a href="{% url 'admin_activity_logs' %}" class="profile-btn">
+    📋 View Activity Logs →
+</a>
+
+<a href="{% url 'admin_notifications' %}" class="profile-btn">
+    🔔 Admin Notification Center →
+</a>
+
+<a href="{% url 'system_health_dashboard' %}" class="profile-btn">
+    ⚡ System Health Dashboard →
+</a>
+</div>
+<form method="GET" action="" class="user-search-form">
+
+    <input
+        type="text"
+        name="user_search"
+        placeholder="🔍 Search by username or email..."
+        value="{{ user_search }}"
+    >
+
+    <button type="submit">Search</button>
+
+    {% if user_search %}
+        <a href="{{ request.path }}">Clear</a>
+    {% endif %}
+
+</form>
+
+
+    <table class="user-table">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Registration Date</th>
+                <th>Total Complaints</th>
+                <th>Last Complaint</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for user in recent_users %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ user.username }}</td>
+
+                <td>{{ user.email|default:"Not Provided" }}</td>
+
+                <td>{{ user.date_joined|date:"d M Y" }}</td>
+                <td>
+    <strong>{{ user.total_complaints }}</strong>
+</td>
+
+<td>
+    {% if user.last_complaint %}
+        {{ user.last_complaint|date:"d M Y, h:i A" }}
+    {% else %}
+        <span>Never</span>
+    {% endif %}
+</td>
+
+                <td>
+                    {% if user.is_active %}
+                        <span class="user-status">● Active</span>
+                    {% else %}
+                        <span class="user-status inactive-status">
+                            ● Inactive
+                        </span>
+                    {% endif %}
+                </td>
+
+
+<td>
+    <a class="profile-btn"
+       href="{% url 'admin_user_profile' user.id %}">
+        View Profile
+    </a>
+</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8" style="text-align:center;">
+                    No registered users found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <p style="margin-top:18px;color:#eee;">
+        Showing latest {{ recent_users|length }} registered users
+    </p>
+
+</section>
+
+
+
+
+<footer class="footer">
+    © 2026 NagarSetu | Admin Analytics Dashboard
+</footer>
+
+</body>
+</html>

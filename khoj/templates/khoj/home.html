@@ -1,0 +1,468 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Lost & Found</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #263d36;
+    background:
+        linear-gradient(120deg, rgba(240,255,248,.76), rgba(255,255,255,.58)),
+        url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+.navbar {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.60);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 5px 25px rgba(40,80,60,.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #13865e;
+}
+
+.navbar a {
+    color: #315b49;
+    text-decoration: none;
+    margin-left: 22px;
+    font-weight: 650;
+    transition: .3s;
+}
+
+.navbar a:hover {
+    color: #d19b35;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 90px 20px 65px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 62px);
+    margin-bottom: 15px;
+    color: #254c3b;
+    text-shadow: 0 3px 15px rgba(255,255,255,.7);
+}
+
+.hero h1 span {
+    color: #15966a;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #476454;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 7px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #15966a, #72d6a6);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: 0 6px 18px rgba(21,150,106,.2);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(21,150,106,.3);
+}
+
+.btn-outline {
+    background: rgba(255,255,255,.58);
+    color: #197451;
+    border: 1px solid rgba(21,150,106,.4);
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 60px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #285640;
+    margin: 30px 0;
+}
+
+/* GLASS CARDS */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.glass-card {
+    padding: 25px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.63);
+    border: 1px solid rgba(255,255,255,.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 35px rgba(40,80,60,.13);
+    transition: .3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 18px 40px rgba(40,80,60,.19);
+}
+
+.glass-card h3 {
+    color: #13865e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.glass-card p {
+    color: #526b5d;
+    line-height: 1.7;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.glass-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,.9);
+}
+
+/* TAG */
+.tag {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: rgba(37,170,116,.13);
+    color: #13794f;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 13px;
+    letter-spacing: .5px;
+}
+
+/* DETAILS BUTTON */
+.details-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 22px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #d8b45e, #f6e8b9);
+    color: #46502e;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+    box-shadow: 0 5px 18px rgba(212,182,106,.2);
+}
+
+.details-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212,182,106,.4);
+}
+
+/* SEARCH */
+.search-form {
+    width: 88%;
+    max-width: 1200px;
+    margin: 15px auto 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid rgba(12, 11, 11, 0.9);
+    border-radius: 20px;
+    background: rgba(15, 12, 12, 0.63);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 10px 30px rgba(40,80,60,.12);
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 170px;
+    padding: 14px 16px;
+    border: 1px solid rgba(60,130,90,.18);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(17, 14, 14, 0.75);
+    color: #294c3a;
+    font-size: 14px;
+}
+
+.search-form input:focus {
+    border-color: #39ad7a;
+    box-shadow: 0 0 0 3px rgba(57,173,122,.12);
+}
+
+.search-form input::placeholder {
+    color: #80958a;
+}
+
+.search-form button {
+    padding: 13px 23px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #15966a, #72d6a6);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.search-form button:hover {
+    transform: translateY(-2px);
+}
+
+.search-form a {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #16845c;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+/* EMPTY MESSAGE */
+.empty {
+    text-align: center;
+    padding: 28px;
+    color: #587264;
+    background: rgba(15, 14, 14, 0.02);
+    border: 1px solid rgba(22, 19, 19, 0.9);
+    backdrop-filter: blur(15px);
+    border-radius: 17px;
+    grid-column: 1 / -1;
+}
+
+/* ALERT MESSAGES */
+.alert {
+    width: 88%;
+    max-width: 1200px;
+    margin: 15px auto;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: rgba(8, 8, 8, 0.9);
+    color: #191d1b;
+    border: 1px solid #0b0c0b;
+    backdrop-filter: blur(12px);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 24px;
+    background: rgba(241, 226, 226, 0.62);
+    backdrop-filter: blur(15px);
+    color: #52705e;
+    border-top: 1px solid rgba(235, 221, 221, 0.8);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .navbar div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form button {
+        width: 100%;
+    }
+
+    .search-form a {
+        justify-content: center;
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<nav class="navbar">
+    <div class="logo">✦ KHOJ</div>
+    <div>
+        <a href="{% url 'khoj_home' %}">Home</a>
+        <a href="{% url 'submit_item' %}">Report Item</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'my_items' %}">My Reported Items</a>
+        <a href="{% url 'my_claims' %}" class="nav-link">
+    📩 My Claims
+</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Lost Something? <span>Find It Here.</span></h1>
+    <p>A community platform to reconnect lost belongings with their owners.</p>
+    <a href="{% url 'submit_item' %}" class="btn">＋ Report Lost / Found</a>
+    <a href="#items" class="btn btn-outline">Explore Items</a>
+
+    <a href="{% static 'docs/KHOJ_Project_Report.pdf' %}"
+   class="btn btn-outline"
+   download="KHOJ_Project_Report.pdf">
+    📄 Download Project Report
+</a>
+</section>
+
+<form method="GET" class="search-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search item name..."
+        value="{{ search }}"
+    >
+
+    <input
+        type="text"
+        name="category"
+        placeholder="Category (Electronics, Documents...)"
+        value="{{ selected_category }}"
+    >
+
+    <input
+        type="text"
+        name="location"
+        placeholder="Search location..."
+        value="{{ selected_location }}"
+    >
+
+    <button type="submit">🔍 Search</button>
+
+    <a href="{% url 'khoj_home' %}">Clear</a>
+
+</form>
+
+<main class="container" id="items">
+
+    <h2 class="section-title">🔎 Recently Lost Items</h2>
+
+    <div class="items-grid">
+        {% for item in lost_items %}
+        <div class="glass-card">
+            <span class="tag">LOST ITEM</span>
+
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            {% endif %}
+
+            <h3>{{ item.title }}</h3>
+            <p><b>Category:</b> {{ item.category }}</p>
+            <p><b>Location:</b> {{ item.location }}</p>
+            <p><b>Date:</b> {{ item.date_lost_found }}</p>
+            <p>{{ item.description }}</p>
+
+            <a href="{% url 'item_details' item.id %}" class="details-btn">
+                View Details →
+            </a>
+        </div>
+        {% empty %}
+        <div class="empty">No approved lost items available yet.</div>
+        {% endfor %}
+    </div>
+
+    <h2 class="section-title">🎁 Recently Found Items</h2>
+
+    <div class="items-grid">
+        {% for item in found_items %}
+        <div class="glass-card">
+            <span class="tag">FOUND ITEM</span>
+
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            {% endif %}
+
+            <h3>{{ item.title }}</h3>
+            <p><b>Category:</b> {{ item.category }}</p>
+            <p><b>Location:</b> {{ item.location }}</p>
+            <p><b>Date:</b> {{ item.date_lost_found }}</p>
+            <p>{{ item.description }}</p>
+
+            <a href="{% url 'item_details' item.id %}" class="details-btn">
+                View Details →
+            </a>
+        </div>
+        {% empty %}
+        <div class="empty">No approved found items available yet.</div>
+        {% endfor %}
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 KHOJ | Lost & Found Community Platform
+</footer>
+
+</body>
+</html>

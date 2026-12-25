@@ -1,0 +1,220 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Complaints | NagarSetu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px;
+            color: white;
+            background:
+                linear-gradient(rgba(15, 20, 28, .82), rgba(15, 20, 28, .88)),
+                url("{% static 'images/security-bg.png' %}") center/cover fixed;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .navbar, .heading, .complaint-card {
+            background: rgba(255,255,255,.10);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,.20);
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.25);
+        }
+
+        .navbar {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b9c5d3;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .back {
+            padding: 10px 17px;
+            background: rgba(255,255,255,.16);
+            border-radius: 10px;
+        }
+
+        .heading {
+            margin: 28px 0;
+            padding: 28px;
+        }
+
+        .heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .complaint-card {
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .complaint-card h2 {
+            margin-bottom: 12px;
+            color: #e0e7ef;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .detail {
+            padding: 13px;
+            background: rgba(255,255,255,.08);
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            color: #c3ceda;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            margin-top: 16px;
+            line-height: 1.7;
+            color: #e0e0e0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.18);
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            background: rgba(255,255,255,.10);
+            border-radius: 18px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #c5cbd3;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 15px; }
+            .heading { padding: 20px; }
+            .complaint-card { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <nav class="navbar">
+        <div class="logo">Nagar<span>Setu</span></div>
+        <a href="{% url 'department_dashboard' %}" class="back">
+            ← Department Dashboard
+        </a>
+    </nav>
+
+    <section class="heading">
+        <h1>🏢 {{ department.name }}</h1>
+        <p>Department-wise Complaint Management</p>
+        <p style="margin-top:12px;">
+            Total Complaints: {{ complaints|length }}
+        </p>
+    </section>
+
+    {% for complaint in complaints %}
+    <div class="complaint-card">
+
+        <h2>📋 {{ complaint.title }}</h2>
+
+        <span class="status">{{ complaint.status }}</span>
+
+        <div class="details">
+            <div class="detail">
+                <strong>Complaint ID</strong>
+                {{ complaint.complaint_id }}
+            </div>
+
+            <div class="detail">
+                <strong>Citizen Name</strong>
+                {{ complaint.full_name }}
+            </div>
+
+            <div class="detail">
+                <strong>Category</strong>
+                {{ complaint.category }}
+            </div>
+
+            <div class="detail">
+                <strong>Mobile</strong>
+                {{ complaint.mobile }}
+            </div>
+
+            <div class="detail">
+                <strong>Location</strong>
+                {{ complaint.location }}
+            </div>
+
+            <div class="detail">
+                <strong>Date</strong>
+                {{ complaint.created_at|date:"d M Y, h:i A" }}
+            </div>
+        </div>
+
+        <div class="description">
+            <strong>Description:</strong>
+            <p>{{ complaint.description|default:"No description available." }}</p>
+        </div>
+
+    </div>
+    {% empty %}
+    <div class="empty">
+        <h2>📭 No Complaints Found</h2>
+        <p>There are no complaints assigned to this department yet.</p>
+    </div>
+    {% endfor %}
+
+    <footer>
+        © 2026 NagarSetu | Smart City & Citizen Governance Platform
+    </footer>
+
+</div>
+</body>
+</html>

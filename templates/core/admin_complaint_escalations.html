@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Escalation Management | NagarSetu</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                linear-gradient(120deg, rgba(15,20,35,.88), rgba(35,25,55,.82)),
+                url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.22);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            padding: 22px;
+            margin: 20px 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,.2);
+        }
+
+        h1 {
+            color: #e5d5ff;
+        }
+
+        .back {
+            color: #d8c2ff;
+            text-decoration: none;
+        }
+
+        .details {
+            line-height: 1.9;
+        }
+
+        input, select, button {
+            padding: 11px;
+            border-radius: 8px;
+            border: none;
+            margin: 6px 4px 6px 0;
+        }
+
+        button {
+            background: #a78bfa;
+            color: #171329;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c4b5fd;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 12px;
+            }
+
+            .glass {
+                padding: 15px;
+            }
+
+            input, select, button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back" href="{% url 'admin_dashboard' %}">
+        ← Back to Admin Dashboard
+    </a>
+
+    <h1>🚨 Complaint Escalation Management</h1>
+    <p>Manage, assign and monitor escalated complaints.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="glass">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% for escalation in escalations %}
+
+        <div class="glass">
+
+            <h2>{{ escalation.complaint.title }}</h2>
+
+            <div class="details">
+                <p><b>Escalation ID:</b> {{ escalation.id }}</p>
+                <p><b>Complaint Category:</b> {{ escalation.complaint.category }}</p>
+                <p><b>Location:</b> {{ escalation.complaint.location }}</p>
+                <p><b>Raised By:</b> {{ escalation.escalated_by.username }}</p>
+                <p><b>Reason:</b> {{ escalation.reason }}</p>
+                <p><b>Created:</b> {{ escalation.created_at }}</p>
+                <p><b>Current Status:</b> {{ escalation.status }}</p>
+                <p><b>Assigned To:</b>
+                    {{ escalation.escalated_to.username|default:"Not Assigned" }}
+                </p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="hidden" name="escalation_id"
+                       value="{{ escalation.id }}">
+
+                <label><b>Update Status</b></label>
+                <select name="status" required>
+                    <option value="Open"
+                        {% if escalation.status == "Open" %}selected{% endif %}>
+                        Open
+                    </option>
+
+                    <option value="In Review"
+                        {% if escalation.status == "In Review" %}selected{% endif %}>
+                        In Review
+                    </option>
+
+                    <option value="Resolved"
+                        {% if escalation.status == "Resolved" %}selected{% endif %}>
+                        Resolved
+                    </option>
+                </select>
+
+                <label><b>Assign Staff</b></label>
+                <select name="assigned_to">
+                    <option value="">Not Assigned</option>
+
+                    {% for staff in staff_users %}
+                        <option value="{{ staff.id }}"
+                            {% if escalation.escalated_to_id == staff.id %}selected{% endif %}>
+                            {{ staff.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Save Changes</button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <div class="glass empty">
+            <h2>📭 No Escalations Found</h2>
+            <p>No complaint escalations have been submitted yet.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+</body>
+</html>

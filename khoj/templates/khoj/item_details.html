@@ -1,0 +1,349 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Item Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: #f0f1f3;
+    background:
+        linear-gradient(rgba(35,38,43,.76), rgba(35,38,43,.88)),
+        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1920&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 30px 16px;
+}
+
+/* GLASS NAVBAR */
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(55,59,66,.55);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 18px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e2e5e9;
+    letter-spacing: 2px;
+}
+
+.navbar a {
+    color: #e5e7eb;
+    text-decoration: none;
+    margin-left: 18px;
+    transition: .3s;
+}
+
+.navbar a:hover {
+    color: #aeb6c2;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 850px;
+    margin: 65px auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.heading h1 {
+    color: #e1e4e9;
+    font-size: 34px;
+    text-shadow: 0 3px 12px rgba(0,0,0,.3);
+}
+
+.heading p {
+    color: #c8cdd5;
+    margin-top: 8px;
+}
+
+/* MAIN GLASS CARD */
+.details-card {
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(65,69,77,.48);
+    border: 1px solid rgba(255,255,255,.3);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+/* ITEM IMAGE */
+.item-image {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid rgba(210,215,223,.5);
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+/* ITEM TYPE */
+.item-type {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(190,197,207,.2);
+    color: #e9edf2;
+    border: 1px solid rgba(220,225,233,.4);
+    border-radius: 30px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.item-title {
+    font-size: 30px;
+    color: #f0f1f3;
+    margin-bottom: 22px;
+}
+
+/* INFORMATION GRID */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-box {
+    padding: 18px;
+    border-radius: 15px;
+    background: rgba(25,28,34,.35);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: .3s;
+}
+
+.info-box:hover {
+    background: rgba(100,106,116,.35);
+    border-color: rgba(255,255,255,.35);
+}
+
+.info-box small {
+    display: block;
+    color: #c5cad2;
+    margin-bottom: 8px;
+}
+
+.info-box strong {
+    color: #e1e5eb;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION GLASS BOX */
+.description {
+    margin-top: 22px;
+    padding: 22px;
+    background: rgba(25,28,34,.35);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    line-height: 1.8;
+    color: #e0e3e8;
+}
+
+.description h3 {
+    color: #e0e4ea;
+    margin-bottom: 10px;
+}
+
+/* CONTACT GLASS BOX */
+.contact {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(120,128,140,.2);
+    border: 1px solid rgba(210,216,225,.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #e5e7eb;
+}
+
+.contact h3 {
+    color: #e5e9ef;
+    margin-bottom: 10px;
+}
+
+/* ACTION BUTTONS */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.back-btn, .claim-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.back-btn {
+    background: linear-gradient(120deg,#777e88,#c5cad1);
+    color: #20242a;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.claim-btn {
+    background: linear-gradient(120deg,#555b65,#929aa5);
+    color: white;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.back-btn:hover, .claim-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #cbd0d8;
+    padding: 25px;
+    background: rgba(45,49,56,.35);
+    border-top: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar a {
+        margin: 0 7px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">✦ KHOJ</div>
+    <div>
+        <a href="{% url 'khoj_home' %}">Home</a>
+        <a href="{% url 'submit_item' %}">Report Item</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Item Details</h1>
+        <p>Every lost item deserves a way back home.</p>
+    </div>
+
+    <div class="details-card">
+
+        {% if item.image %}
+            <img src="{{ item.image.url }}" class="item-image" alt="Item image">
+        {% endif %}
+
+        <span class="item-type">{{ item.item_type|upper }} ITEM</span>
+
+        <h2 class="item-title">{{ item.title }}</h2>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <small>Category</small>
+                <strong>{{ item.category }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>Location</small>
+                <strong>{{ item.location }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>Date</small>
+                <strong>{{ item.date_lost_found }}</strong>
+            </div>
+
+            <div class="info-box">
+                <small>Reported By</small>
+                <strong>{{ item.user.username }}</strong>
+            </div>
+
+        </div>
+
+        <div class="description">
+            <h3>Item Description</h3>
+            <p>{{ item.description|linebreaksbr }}</p>
+        </div>
+
+        <div class="contact">
+            <h3>Contact Information</h3>
+            <p>Contact details are handled through the claim process.</p>
+        </div>
+
+        <div class="action-buttons">
+
+            <a href="{% url 'khoj_home' %}" class="back-btn">
+                ← Back to KHOJ
+            </a>
+
+            {% if item.status == 'Approved' %}
+                <a href="{% url 'submit_claim' item.id %}" class="claim-btn">
+                    📩 Claim This Item
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 KHOJ | Lost & Found Community Platform
+</footer>
+
+</body>
+</html>

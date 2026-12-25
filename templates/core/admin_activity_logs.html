@@ -1,0 +1,395 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu | Admin Activity Logs</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    color: #fff;
+    background:
+        linear-gradient(120deg, rgba(14,12,32,.91), rgba(35,19,61,.82)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: #d6c9ed;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 12px 20px;
+    border: 1px solid #ffffff45;
+    border-radius: 12px;
+    background: #ffffff18;
+    backdrop-filter: blur(15px);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px #0003;
+}
+
+.card {
+    padding: 23px;
+}
+
+.card span {
+    color: #ded3f2;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.purple { border-left: 4px solid #bd91ff; }
+.green { border-left: 4px solid #39e6ad; }
+.gold { border-left: 4px solid #ffd36e; }
+.silver { border-left: 4px solid #cbd5e1; }
+
+.panel {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1fr 1fr auto;
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ffffff45;
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    background: #ffffff17;
+}
+
+input::placeholder {
+    color: #e0d5ef;
+}
+
+select option {
+    color: #222;
+}
+
+.filter-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    background: linear-gradient(120deg,#a56bff,#36d9a0);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.clear-btn {
+    display: inline-block;
+    margin-top: 15px;
+    color: #cdb5ff;
+    text-decoration: none;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    text-align: left;
+    padding: 16px 13px;
+    border-bottom: 1px solid #ffffff20;
+    vertical-align: top;
+}
+
+th {
+    color: #d9c6ff;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+td {
+    color: #f5f1fc;
+    font-size: 14px;
+}
+
+.action {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.registration { background: #a56bff35; color: #d8baff; }
+.complaint { background: #24d6a135; color: #7fffd0; }
+.status { background: #ffc65b30; color: #ffdc91; }
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #d6c9ed;
+}
+
+.footer {
+    text-align: center;
+    color: #cbbce0;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 900px) {
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .filters { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 550px) {
+    body { padding: 15px; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { padding: 16px; }
+    .card h2 { font-size: 24px; }
+    .filters { grid-template-columns: 1fr; }
+    .panel { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>📋 Admin Activity Logs</h1>
+            <p>Monitor and track NagarSetu platform activities</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="stats">
+        <div class="card purple">
+            <span>📊 Total Activities</span>
+            <h2>{{ total_logs }}</h2>
+        </div>
+
+        <div class="card green">
+            <span>👤 User Registrations</span>
+            <h2>{{ registration_count }}</h2>
+        </div>
+
+        <div class="card gold">
+            <span>📝 Complaints Submitted</span>
+            <h2>{{ complaint_count }}</h2>
+        </div>
+
+        <div class="card silver">
+            <span>🔄 Status Changes</span>
+            <h2>{{ status_change_count }}</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>🔎 Search & Filter Activities</h2>
+
+        <form method="GET" class="filters">
+            <input type="text" name="q"
+                   placeholder="Search username or activity..."
+                   value="{{ search }}">
+
+            <select name="action">
+                <option value="">All Activities</option>
+                <option value="User Registration"
+                    {% if selected_action == "User Registration" %}selected{% endif %}>
+                    User Registration
+                </option>
+                <option value="Complaint Submitted"
+                    {% if selected_action == "Complaint Submitted" %}selected{% endif %}>
+                    Complaint Submitted
+                </option>
+                <option value="Complaint Status Changed"
+                    {% if selected_action == "Complaint Status Changed" %}selected{% endif %}>
+                    Status Changed
+                </option>
+            </select>
+
+            <input type="date" name="start_date" value="{{ start_date }}">
+            <input type="date" name="end_date" value="{{ end_date }}">
+
+            <button type="submit" class="filter-btn">Apply</button>
+        </form>
+
+        <a href="{% url 'admin_activity_logs' %}" class="clear-btn">
+            Clear All Filters ↻
+        </a>
+    </div>
+
+
+<div style="display:flex; justify-content:flex-end; align-items:center;
+            gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+
+    <a href="{% url 'export_activity_logs_excel' %}"
+       style="text-decoration:none; padding:12px 20px;
+       border-radius:12px; color:white; font-weight:600;
+       background:linear-gradient(120deg,#168b68,#36d9a0);
+       box-shadow:0 5px 18px #0003;">
+        📊 Download Excel
+    </a>
+
+    <a href="{% url 'export_activity_logs_pdf' %}"
+       style="text-decoration:none; padding:12px 20px;
+       border-radius:12px; color:white; font-weight:600;
+       background:linear-gradient(120deg,#8b3d58,#e66b8b);
+       box-shadow:0 5px 18px #0003;">
+        📄 Download PDF
+    </a>
+
+</div>
+    <div class="panel">
+        <h2>🕒 Recent Activity History</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Activity</th>
+                        <th>Description</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if log.user %}
+                                {{ log.user.username }}
+                            {% else %}
+                                Deleted User
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if log.action == "User Registration" %}
+                                <span class="action registration">{{ log.action }}</span>
+                            {% elif log.action == "Complaint Submitted" %}
+                                <span class="action complaint">{{ log.action }}</span>
+                            {% else %}
+                                <span class="action status">{{ log.action }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ log.description }}</td>
+
+                        <td>{{ log.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No activity records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+<div style="display:flex; justify-content:center; align-items:center; gap:15px; margin-top:25px;">
+
+    {% if logs.has_previous %}
+    <a href="?q={{ search|urlencode }}&action={{ selected_action|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ logs.previous_page_number }}"
+       class="back-btn">
+        ← Previous
+    </a>
+    {% endif %}
+
+    <span style="color:#fff;">
+        Page {{ logs.number }} of {{ logs.paginator.num_pages }}
+    </span>
+
+    {% if logs.has_next %}
+    <a href="?q={{ search|urlencode }}&action={{ selected_action|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ logs.next_page_number }}"
+       class="back-btn">
+        Next →
+    </a>
+    {% endif %}
+
+</div>
+{% endif %}
+    </div>
+
+    <div class="footer">
+        NagarSetu Admin Panel • Activity Monitoring System
+    </div>
+
+</div>
+</body>
+</html>

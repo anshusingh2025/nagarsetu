@@ -1,0 +1,878 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Complaint Management | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #ffffff;
+    background:
+        linear-gradient(120deg, rgba(0,45,35,.78), rgba(0,80,65,.48)),
+        url("{% static 'images/city-bg.jpg' %}") center/cover fixed;
+}
+
+/* MAIN LAYOUT */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    padding: 28px 18px;
+    background: rgba(0,65,48,.72);
+    backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(255,255,255,.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    font-size: 29px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #ffc857;
+}
+
+.tagline {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 40px;
+    color: #d9f9e9;
+}
+
+.nav-link {
+    display: block;
+    padding: 15px 13px;
+    margin-bottom: 10px;
+    border-radius: 13px;
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(120deg,#00a86b,#007d62);
+    box-shadow: 0 0 18px rgba(0,255,160,.4);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    text-align: center;
+    color: #ffe7a6;
+    font-size: 20px;
+    font-style: italic;
+    padding-top: 30px;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.brand h2 {
+    font-size: 29px;
+    color: #ffffff;
+}
+
+.brand p {
+    color: #e0fff0;
+    font-size: 13px;
+}
+
+.admin-label {
+    background: rgba(0,75,60,.7);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    padding: 12px 22px;
+}
+
+/* GLASS */
+.glass {
+    background: rgba(255,255,255,.19);
+    border: 1px solid rgba(255,255,255,.38);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,30,20,.25);
+}
+
+/* HEADER */
+.page-heading {
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.page-heading p {
+    margin-top: 7px;
+    color: #e5fff1;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    padding: 22px;
+    min-height: 115px;
+}
+
+.stat-card p {
+    color: #e9fff4;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin-top: 9px;
+}
+
+.total h2 { color: #ffffff; }
+.pending h2 { color: #ffd166; }
+.progress h2 { color: #7ee8ff; }
+.resolved h2 { color: #8cffaa; }
+
+/* FILTER PANEL */
+.filter-panel {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto auto;
+    gap: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(255,255,255,.88);
+    color: #173d32;
+    outline: none;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg,#00c77b,#008b64);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(0,255,160,.45);
+}
+
+.reset {
+    background: rgba(255,255,255,.25);
+    border: 1px solid rgba(255,255,255,.5);
+}
+
+/* MESSAGES */
+.messages {
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 13px 17px;
+    border-radius: 12px;
+    background: rgba(0,130,85,.85);
+    margin-bottom: 8px;
+}
+
+/* TABLE */
+.table-panel {
+    padding: 15px;
+    overflow: hidden;
+}
+
+.table-title {
+    padding: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: rgba(0,100,72,.9);
+}
+
+th {
+    padding: 17px 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+tbody tr {
+    background: rgba(255,255,255,.08);
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.complaint-title {
+    font-weight: 700;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.complaint-desc {
+    color: #e2fff1;
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+.complaint-image {
+    width: 72px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.5);
+}
+
+.no-image {
+    width: 72px;
+    height: 62px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.2);
+}
+
+.status {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #ffc247;
+    color: #513400;
+}
+
+.status-progress {
+    background: #80d9ff;
+    color: #003d68;
+}
+
+.status-resolved {
+    background: #8af29e;
+    color: #075124;
+}
+
+.update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 135px;
+}
+
+.update-form select {
+    padding: 9px;
+    font-size: 12px;
+}
+
+.update-form button {
+    padding: 9px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(120deg,#00c77b,#00866a);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    padding: 45px;
+    color: #e8fff3;
+    font-size: 17px;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 18px;
+    padding: 17px;
+    text-align: center;
+    color: #e8fff3;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1050px) {
+    .sidebar { width: 190px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .layout { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+    .logo { font-size: 23px; }
+    .tagline, .sidebar-bottom { display: none; }
+    .sidebar a { display: inline-block; margin: 3px; }
+    .main { padding: 13px; }
+    .topbar { align-items: flex-start; }
+    .brand h2 { font-size: 21px; }
+    .page-heading h1 { font-size: 19px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat-card { padding: 14px; }
+    .filter-form { grid-template-columns: 1fr; }
+}
+
+.history-btn {
+    display: inline-block;
+    padding: 9px 12px;
+    background: linear-gradient(120deg, #d5a642, #a87919);
+    color: #173d32;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.history-btn:hover {
+    background: #ffe09a;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(255,215,120,.5);
+}
+.analytics-card {
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    color: white;
+}
+
+.analytics-card h2 {
+    color: #f5d27a;
+    margin-bottom: 8px;
+}
+
+.analytics-card canvas {
+    max-height: 350px;
+    margin-top: 20px;
+}
+.export-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.export-btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pdf-btn {
+    background: #b45309;
+}
+
+.excel-btn {
+    background: #047857;
+}
+
+.export-btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">Nagar<span>Setu</span></div>
+    <div class="tagline">Your city, your services, your connection</div>
+
+    <a class="nav-link" href="{% url 'admin_dashboard' %}">🏠 Dashboard</a>
+    <a class="nav-link" href="{% url 'government_services' %}">🏛 Government Services</a>
+    <a class="nav-link" href="{% url 'healthcare' %}">🏥 Healthcare</a>
+    <a class="nav-link" href="{% url 'education' %}">🎓 Education</a>
+    <a class="nav-link" href="{% url 'emergency' %}">🚨 Emergency Services</a>
+    <a class="nav-link" href="{% url 'businesses' %}">🏪 Businesses</a>
+    <a class="nav-link active" href="{% url 'admin_complaint_management' %}">💬 Complaints Management</a>
+
+    <a class="nav-link" href="{% url 'logout' %}">🚪 Logout</a>
+
+    <div class="sidebar-bottom">
+        Together for<br>A Better City 🇮🇳
+    </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <div class="topbar">
+        <div class="brand">
+            <h2>🇮🇳 NagarSetu</h2>
+            <p>Smart City • Smart Governance • Smart India</p>
+        </div>
+
+        <div class="admin-label">
+            👑 {{ request.user.username }} | Admin
+        </div>
+    </div>
+
+    <!-- PAGE HEADING -->
+    <section class="glass page-heading">
+        <div>
+            <h1>🛡 Advanced Admin Complaint Management</h1>
+            <p>Monitor, manage and resolve citizen complaints efficiently.</p>
+        </div>
+        <div>
+            <strong>Total Complaints</strong>
+            <h2>{{ complaints.count }}</h2>
+        </div>
+    </section>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="glass stat-card total">
+            <p>📋 Total Complaints</p>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="glass stat-card pending">
+            <p>⏳ Pending</p>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="glass stat-card progress">
+            <p>⚙ In Progress</p>
+            <h2>{{ progress_complaints }}</h2>
+        </div>
+
+        <div class="glass stat-card resolved">
+            <p>✅ Resolved</p>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+    <section class="glass filter-panel">
+
+        <form method="GET" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, mobile, title or ID..."
+                value="{{ search }}"
+            >
+
+            <select name="status">
+                <option value="">All Status</option>
+                <option value="Pending" {% if selected_status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="In Progress" {% if selected_status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Resolved" {% if selected_status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            </select>
+
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button class="btn" type="submit">🔍 Search</button>
+
+            <a href="{% url 'admin_complaint_management' %}" class="btn reset">↻ Reset</a>
+
+        </form>
+
+    </section>
+
+    <!-- COMPLAINT TABLE -->
+    <section class="glass table-panel">
+
+        <div class="table-title">📋 Citizen Complaint Records</div>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Complaint Details</th>
+                        <th>Category</th>
+                        <th>User Info</th>
+                        <th>Status</th>
+                        <th>Submitted On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if complaint.image %}
+                                <img class="complaint-image"
+                                     src="{{ complaint.image.url }}"
+                                     alt="Complaint Image">
+                            {% else %}
+                                <div class="no-image">📄</div>
+                            {% endif %}
+
+                            <div class="complaint-title">
+                                {{ complaint.title }}
+                            </div>
+
+                            <div class="complaint-desc">
+                                {{ complaint.description|truncatechars:65 }}
+                            </div>
+
+                            <small>#{{ complaint.complaint_id|truncatechars:12 }}</small>
+                        </td>
+
+                        <td>{{ complaint.category }}</td>
+
+                        <td>
+
+                        <strong>{{ complaint.full_name }}</strong>
+                        <br>
+                        📞 {{ complaint.mobile }}
+                        <br>
+                        📍 {{ complaint.location }}
+                        <br><br>
+
+                        <a href="{% url 'admin_user_profile' complaint.user.id %}"
+                        class="history-btn">
+                        👤 View Full History
+                        </a>
+
+                        </td>
+
+                        <td>
+                            {% if complaint.status == 'Pending' %}
+                                <span class="status status-pending">⏳ Pending</span>
+                            {% elif complaint.status == 'In Progress' %}
+                                <span class="status status-progress">⚙ In Progress</span>
+                            {% else %}
+                                <span class="status status-resolved">✓ Resolved</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ complaint.created_at|date:"d M Y" }}
+                            <br>
+                            {{ complaint.created_at|date:"h:i A" }}
+                        </td>
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{% url 'admin_complaint_management' %}"
+                                  class="update-form">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="complaint_id"
+                                       value="{{ complaint.complaint_id }}">
+
+                                <select name="status" required>
+                                    <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+
+                                <button type="submit">✏ Update Status</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            📭 No complaints found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+    <div class="glass footer">
+        🇮🇳 Grievance Redressal System – NagarSetu
+        <br>
+        Together for a Better City
+    </div>
+
+</main>
+</div>
+<!-- MONTHLY COMPLAINT ANALYTICS -->
+<div class="analytics-card">
+    <h2>📊 Monthly Complaint Analytics</h2>
+    <p>Month-wise complaint submission report</p>
+
+    <canvas id="monthlyComplaintChart"></canvas>
+</div>
+<!-- RESOLUTION RATE -->
+<div class="analytics-card">
+    <h2>🎯 Resolution Rate</h2>
+    <h1>{{ resolution_rate }}%</h1>
+    <p>Percentage of complaints resolved</p>
+</div>
+<!-- CATEGORY WISE PIE CHART -->
+<div class="analytics-card">
+    <h2>📊 Category-wise Complaint Analysis</h2>
+    <p>Complaints by category</p>
+    <canvas id="categoryComplaintChart"></canvas>
+</div>
+<!-- PENDING VS RESOLVED ANALYSIS -->
+<div class="analytics-card">
+    <h2>📈 Pending vs Resolved Analysis</h2>
+    <p>Complaint status comparison</p>
+    <canvas id="statusComplaintChart"></canvas>
+</div>
+<!-- EXPORT REPORT BUTTONS -->
+<div class="export-buttons">
+
+    <a href="{% url 'export_complaints_pdf' %}" class="export-btn pdf-btn">
+        📄 Download PDF
+    </a>
+
+    <a href="{% url 'export_complaints_excel' %}" class="export-btn excel-btn">
+        📊 Download Excel
+    </a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const monthlyLabels = {{ monthly_labels|safe }};
+const monthlyData = {{ monthly_data|safe }};
+
+const ctx = document.getElementById('monthlyComplaintChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: monthlyLabels,
+        datasets: [{
+            label: 'Total Complaints',
+            data: monthlyData,
+            backgroundColor: 'rgba(16, 185, 129, 0.75)',
+            borderColor: '#10b981',
+            borderWidth: 2,
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+</script>
+<script>
+const categoryLabels = {{ category_labels|safe }};
+const categoryData = {{ category_data|safe }};
+
+const categoryCtx = document.getElementById('categoryComplaintChart');
+
+new Chart(categoryCtx, {
+    type: 'pie',
+    data: {
+        labels: categoryLabels,
+        datasets: [{
+            data: categoryData,
+            backgroundColor: [
+                '#10b981',
+                '#14b8a6',
+                '#f5d27a',
+                '#f97316',
+                '#84cc16',
+                '#0d9488',
+                '#a3e635',
+                '#eab308'
+            ],
+            borderColor: '#ffffff',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    color: '#ffffff'
+                }
+            }
+        }
+       }
+});
+</script>
+
+<script>
+const statusLabels = {{ status_labels|safe }};
+const statusData = {{ status_data|safe }};
+
+const statusCtx = document.getElementById('statusComplaintChart');
+
+new Chart(statusCtx, {
+    type: 'bar',
+    data: {
+        labels: statusLabels,
+        datasets: [{
+            label: 'Total Complaints',
+            data: statusData,
+            backgroundColor: [
+                '#f59e0b',
+                '#14b8a6',
+                '#10b981'
+            ],
+            borderRadius: 8,
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

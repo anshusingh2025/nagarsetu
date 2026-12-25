@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu | Emergency Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 7%;
+    color: #633c32;
+    background:
+        radial-gradient(circle at 10% 10%, #ffe0c7, transparent 35%),
+        radial-gradient(circle at 90% 85%, #ffd9c4, transparent 35%),
+        linear-gradient(135deg, #fff8f2, #ffeddf, #fff5ed);
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    color: #c45b27;
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #987466;
+    font-size: 16px;
+}
+
+.hero {
+    min-height: 290px;
+    padding: 45px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    color: white;
+    margin: 20px 0 30px;
+    background:
+        linear-gradient(90deg, rgba(105,48,25,.82), rgba(145,72,35,.18)),
+        url('https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=1400&q=85') center/cover;
+    box-shadow: 0 18px 40px #bd744333;
+}
+
+.hero h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    padding: 17px 22px;
+    border: 1px solid white;
+    outline: none;
+    border-radius: 16px;
+    background: #ffffffb8;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px #a95c3518;
+    font-size: 16px;
+}
+
+.section-title {
+    color: #b95329;
+    margin: 25px 0;
+    font-size: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 23px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 23px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.9);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 12px 30px #a95c3517;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,.85);
+    box-shadow: 0 20px 35px #b85d3030;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #bd592e;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #896f64;
+    line-height: 1.6;
+    min-height: 75px;
+}
+
+.card a {
+    display: inline-block;
+    padding: 11px 18px;
+    margin-top: 16px;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, #e77c42, #f2a36f);
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.card a:hover {
+    background: #bd592e;
+    transform: scale(1.04);
+}
+
+.notice {
+    margin-top: 35px;
+    padding: 20px;
+    border-radius: 18px;
+    background: #ffffff9c;
+    border: 1px solid white;
+    color: #805b4d;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 20px;
+    color: #987466;
+}
+
+@media(max-width:600px) {
+    body { padding: 20px 5%; }
+    .hero { padding: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚨 NagarSetu Emergency</h1>
+    <p>Important emergency contacts and public safety services.</p>
+</header>
+
+<section class="hero">
+    <div>
+        <h2>Your Safety Matters</h2>
+        <p>Find important emergency helplines, police support,
+        fire services and public safety information in one place.</p>
+    </div>
+</section>
+
+<input type="text" id="searchBox" class="search"
+placeholder="🔍 Search emergency services...">
+
+<h2 class="section-title">🛡️ Emergency Help & Support</h2>
+
+<div class="cards" id="emergencyCards">
+
+    <div class="card">
+        <div class="icon">📞</div>
+        <h3>Emergency Helpline</h3>
+        <p>National emergency response number for urgent assistance.</p>
+        <a href="https://112.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">👮</div>
+        <h3>Police Services</h3>
+        <p>Access official police services and public safety information.</p>
+        <a href="https://uppolice.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚒</div>
+        <h3>Fire & Rescue</h3>
+        <p>Find fire safety and rescue service information.</p>
+        <a href="https://upfireservice.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🧡</div>
+        <h3>Women Helpline</h3>
+        <p>Women helpline 181 and support information.</p>
+        <a href="https://www.ncw.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🧒</div>
+        <h3>Child Helpline</h3>
+        <p>Child protection and support through helpline 1098.</p>
+        <a href="https://www.spniwcd.wcd.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌪️</div>
+        <h3>Disaster Management</h3>
+        <p>Get disaster preparedness and public safety information.</p>
+        <a href="https://ndma.gov.in/" target="_blank">Visit Portal</a>
+    </div>
+
+</div>
+
+<div class="notice">
+    <strong>⚠️ Important Safety Information</strong>
+    <p>For immediate emergencies in India, call 112. This website
+    provides links to official services and does not replace emergency
+    response agencies.</p>
+</div>
+
+<footer>
+    <p>© 2026 NagarSetu | Public Safety & Emergency Information</p>
+</footer>
+
+<script>
+const searchBox = document.getElementById("searchBox");
+const cards = document.querySelectorAll(".card");
+
+searchBox.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

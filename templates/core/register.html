@@ -1,0 +1,565 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NagarSetu | Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: white;
+
+    background:
+        linear-gradient(120deg,
+        rgba(3,20,28,.82),
+        rgba(0,65,65,.72)),
+        url("{% static 'images/city-bg.jpg' %}");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* BACKGROUND GLOW */
+
+.glow {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .35;
+    z-index: -1;
+}
+
+.glow1 {
+    background: #00e0b5;
+    top: -100px;
+    left: -100px;
+}
+
+.glow2 {
+    background: #d6b66b;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* MAIN GLASS CARD */
+
+.register-container {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    overflow: hidden;
+    border-radius: 28px;
+
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.3);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.4),
+        inset 0 1px 2px rgba(255,255,255,.3);
+}
+
+/* LEFT PANEL */
+
+.left-panel {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        145deg,
+        rgba(0,190,165,.20),
+        rgba(0,55,65,.18)
+    );
+
+    border-right: 1px solid rgba(255,255,255,.18);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 25px;
+
+    background: linear-gradient(135deg,#00cbb0,#087b83);
+    box-shadow: 0 0 25px #00cbb066;
+}
+
+.logo-name span {
+    color: #65e7d3;
+}
+
+.welcome {
+    margin: 65px 0;
+}
+
+.welcome .tag {
+    color: #69e7d5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.welcome h1 span {
+    color: #55e1cc;
+}
+
+.welcome p {
+    color: #d0e8e3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.left-bottom {
+    color: #b9d9d2;
+    font-size: 12px;
+}
+
+/* RIGHT PANEL */
+
+.right-panel {
+    padding: 45px;
+}
+
+.heading {
+    margin-bottom: 27px;
+}
+
+.heading .tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #64e5d1;
+    font-weight: 700;
+}
+
+.heading h2 {
+    font-size: 33px;
+    margin: 10px 0;
+}
+
+.heading p {
+    color: #c7dfda;
+    font-size: 13px;
+}
+
+/* FORM */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+    color: #e0f4ef;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 11px;
+    background: rgba(255,255,255,.08);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.input-box:focus-within {
+    border-color: #48e1cb;
+    background: rgba(255,255,255,.14);
+    box-shadow: 0 0 18px #20d5bb35;
+}
+
+.input-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 12px;
+}
+
+.input-box input::placeholder {
+    color: #b6cbc8;
+}
+
+.input-icon {
+    padding-left: 13px;
+    color: #67e5d2;
+}
+
+.show-btn {
+    border: none;
+    background: transparent;
+    color: #69e7d5;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #d4e8e3;
+    margin: 5px 0 22px;
+}
+
+.terms input {
+    margin-top: 3px;
+    accent-color: #13c9aa;
+}
+
+.terms a {
+    color: #69e7d5;
+    text-decoration: none;
+}
+
+/* BUTTON */
+
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg,#078d87,#19cbb0);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #00cbb044;
+    transition: .3s;
+}
+
+.register-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #00cbb077;
+}
+
+.login-text {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    color: #d1e5df;
+}
+
+.login-text a {
+    color: #65e7d3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #b9d6d0;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.error-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: rgba(255,70,70,.15);
+    border: 1px solid rgba(255,100,100,.4);
+    color: #ffd4d4;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+    .register-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .left-panel {
+        padding: 28px;
+    }
+
+    .welcome {
+        margin: 35px 0 10px;
+    }
+
+    .welcome h1 {
+        font-size: 31px;
+    }
+
+    .left-bottom {
+        display: none;
+    }
+
+    .right-panel {
+        padding: 30px 25px;
+    }
+}
+
+@media(max-width:420px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+.success-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: rgba(30,220,160,.15);
+    border: 1px solid rgba(30,220,160,.5);
+    color: #aaffdf;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="register-container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div class="logo-name">
+                Nagar<span>Setu</span>
+            </div>
+        </div>
+
+        <div class="welcome">
+            <span class="tag">JOIN OUR COMMUNITY</span>
+
+            <h1>
+                Be Part of<br>
+                <span>Smart India.</span>
+            </h1>
+
+            <p>
+                Create your NagarSetu account and discover
+                public services, explore your city and
+                connect with your community.
+            </p>
+        </div>
+
+        <div class="left-bottom">
+            One Platform. One Connected India.
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="heading">
+            <span class="tag">CREATE YOUR ACCOUNT</span>
+            <h2>Get Started</h2>
+            <p>Fill in your details to join NagarSetu.</p>
+        </div>
+
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-box">
+                    <span class="input-icon">👤</span>
+                    <input type="text"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-row">
+
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <div class="input-box">
+                        <span class="input-icon">📱</span>
+                        <input type="tel"
+                               name="mobile"
+                               placeholder="Mobile number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               inputmode="numeric"
+                               required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-box">
+                        <span class="input-icon">✉</span>
+                        <input type="email"
+                               name="email"
+                               placeholder="Your email"
+                               autocomplete="email"
+                               required>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <div class="input-box">
+                    <span class="input-icon">🪪</span>
+                    <input type="text"
+                           name="username"
+                           placeholder="Create a username"
+                           autocomplete="username"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-row">
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               placeholder="Create password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                        <button type="button"
+                                class="show-btn"
+                                onclick="togglePass('password',this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <div class="input-box">
+                        <span class="input-icon">🔐</span>
+                        <input type="password"
+                               name="confirm_password"
+                               id="confirm_password"
+                               placeholder="Confirm password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                        <button type="button"
+                                class="show-btn"
+                                onclick="togglePass('confirm_password',this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <label class="terms">
+                <input type="checkbox" name="terms" required>
+                <span>
+                    I agree to the
+                    <a href="#">Terms & Conditions</a>
+                    and
+                    <a href="#">Privacy Policy</a>.
+                </span>
+            </label>
+
+            <button type="submit" class="register-btn">
+                Create My Account →
+            </button>
+
+        </form>
+
+        <div class="login-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login Now</a>
+        </div>
+
+        <a href="/" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+function togglePass(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

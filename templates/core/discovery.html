@@ -1,0 +1,555 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu | Discovery</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    background:
+        linear-gradient(135deg, rgba(8,10,32,.90), rgba(27,10,65,.84)),
+        url("{% static 'images/city-bg.jpg' %}") center/cover fixed;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(12,12,38,.78);
+    border-bottom: 1px solid rgba(183,145,255,.3);
+    backdrop-filter: blur(20px);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #c4a5ff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #e5dcff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #c084fc;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 45px;
+}
+
+.hero-panel {
+    max-width: 750px;
+    margin: auto;
+    padding: 32px;
+    border-radius: 25px;
+    background: rgba(24,20,65,.52);
+    border: 1px solid rgba(190,160,255,.35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+.hero h1 {
+    font-size: clamp(34px,5vw,52px);
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #c084fc;
+}
+
+.hero p {
+    color: #ddd4f8;
+    line-height: 1.7;
+}
+
+.search-box {
+    max-width: 700px;
+    margin: 28px auto 0;
+    display: flex;
+    padding: 7px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(210,185,255,.4);
+    backdrop-filter: blur(20px);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #c5b8e8;
+}
+
+.search-box button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#9333ea,#6d28d9);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.search-box button:hover {
+    box-shadow: 0 0 22px #9333ea;
+    transform: translateY(-2px);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 22px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+}
+
+.section-heading h2 span {
+    color: #c084fc;
+}
+
+.section-heading a {
+    color: #d8b4fe;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding-bottom: 35px;
+}
+
+.card {
+    position: relative;
+    padding: 27px;
+    min-width: 0;
+    min-height: 215px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(30,25,78,.58);
+    border: 1px solid rgba(192,160,255,.35);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.25);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #c084fc;
+    box-shadow: 0 0 25px rgba(168,85,247,.35);
+    background: rgba(65,35,120,.65);
+}
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 29px;
+    background: linear-gradient(135deg,#7e22ce,#4c1d95);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 0 18px rgba(168,85,247,.4);
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #d5cce9;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg,#9333ea,#6d28d9);
+    transition: .3s;
+}
+
+.card a:hover {
+    box-shadow: 0 0 18px #a855f7;
+}
+
+.featured-card {
+    border-color: rgba(192,132,252,.65);
+}
+
+.popular-card {
+    min-height: 190px;
+}
+
+.empty-card {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 35px;
+}
+
+.empty-card h3 {
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 25px;
+    color: #c9bde4;
+    background: rgba(12,12,38,.75);
+    border-top: 1px solid rgba(190,160,255,.2);
+}
+
+/* TABLET */
+@media(max-width: 950px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar {
+        padding: 17px 4%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        padding: 17px 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 35px 0 30px;
+    }
+
+    .hero-panel {
+        padding: 25px 15px;
+        border-radius: 20px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 13px 10px;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .section-heading {
+        margin: 25px 0 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card {
+        padding: 23px;
+        min-height: auto;
+    }
+
+    .card p {
+        min-height: auto;
+    }
+
+    footer {
+        font-size: 13px;
+        padding: 22px 12px;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width: 380px) {
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">✦ NagarSetu</div>
+
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'discovery' %}" class="active">Discovery</a>
+        <a href="{% url 'complaints' %}">Complaints</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-panel">
+            <h1>✧ <span>Discovery</span></h1>
+            <p>
+                Explore essential services and resources
+                for a smarter and better city.
+            </p>
+        </div>
+
+        <!-- SMART SEARCH -->
+        <form class="search-box" method="GET">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search hospital, school, government, business..."
+                value="{{ search|default:'' }}"
+            >
+            <button type="submit">⌕ Search</button>
+        </form>
+    </section>
+
+    <!-- FEATURED SERVICES -->
+    <div class="section-heading">
+        <h2>⭐ Featured <span>Services</span></h2>
+        <a href="#popular">View Popular ↓</a>
+    </div>
+
+    <div class="cards">
+
+        {% for service in services %}
+        <div class="card featured-card">
+            <div class="card-icon">{{ service.icon }}</div>
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+            <a href="/{{ service.url|default:'discovery' }}/">
+                Explore Now →
+            </a>
+        </div>
+        {% empty %}
+        <div class="card empty-card">
+            <div class="card-icon">🔎</div>
+            <h3>No Services Found</h3>
+            <p>Try searching with another keyword.</p>
+            <a href="{% url 'discovery' %}">Show All Services →</a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- POPULAR SERVICES -->
+    <div class="section-heading" id="popular">
+        <h2>🔥 Popular <span>Services</span></h2>
+        <a href="{% url 'discovery' %}">View All →</a>
+    </div>
+
+    <div class="cards">
+
+        <div class="card popular-card">
+            <div class="card-icon">🚨</div>
+            <h3>Emergency Services</h3>
+            <p>Access important emergency service information.</p>
+            <a href="{% url 'emergency' %}">Explore Now →</a>
+        </div>
+
+        <div class="card popular-card">
+            <div class="card-icon">🏪</div>
+            <h3>Local Businesses</h3>
+            <p>Explore local businesses and useful city resources.</p>
+            <a href="{% url 'businesses' %}">Explore Now →</a>
+        </div>
+
+        <div class="card popular-card">
+            <div class="card-icon">📝</div>
+            <h3>Public Complaints</h3>
+            <p>Report civic issues and track your complaints.</p>
+            <a href="{% url 'complaints' %}">Explore Now →</a>
+        </div>
+
+    </div>
+
+    <!-- CITY RESOURCES -->
+    <div class="section-heading">
+        <h2>🏙️ City <span>Resources</span></h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🏛️</div>
+            <h3>Government Resources</h3>
+            <p>Explore public services and government facilities.</p>
+            <a href="{% url 'government_services' %}">Explore Resources →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏥</div>
+            <h3>Health Resources</h3>
+            <p>Find healthcare information and medical facilities.</p>
+            <a href="{% url 'healthcare' %}">Explore Resources →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3>Education Resources</h3>
+            <p>Explore educational information and facilities.</p>
+            <a href="{% url 'education' %}">Explore Resources →</a>
+        </div>
+
+    </div>
+
+    <!-- USEFUL CONTACTS -->
+    <div class="section-heading" id="contacts">
+        <h2>📞 Useful <span>Contacts</span></h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🚨</div>
+            <h3>Emergency Help</h3>
+            <p>Visit emergency services for important assistance information.</p>
+            <a href="{% url 'emergency' %}">Get Help →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>Report a Problem</h3>
+            <p>Submit a complaint about civic problems in your area.</p>
+            <a href="{% url 'complaints' %}">Report Issue →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏪</div>
+            <h3>Local Businesses</h3>
+            <p>Explore local businesses and available city resources.</p>
+            <a href="{% url 'businesses' %}">View Businesses →</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 NagarSetu | Discover • Connect • Improve Your City
+</footer>
+
+</body>
+</html>

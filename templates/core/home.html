@@ -1,0 +1,202 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NagarSetu | Your City, Your Connection</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar glass">
+    <a href="/" class="logo">
+        <span class="logo-icon">N</span>
+        <span>Nagar<span class="logo-light">Setu</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home" data-en="Home" data-hi="होम">Home</a>
+        <a href="#services" data-en="Services" data-hi="सेवाएं">Services</a>
+        <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+        <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="language-btn" id="languageBtn">हिंदी</button>
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+        <a href="{% url 'register' %}" class="register-btn">Register</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tagline">
+            <span class="live-dot"></span>
+            <span data-en="A Smarter India Starts Here"
+                  data-hi="एक स्मार्ट भारत की शुरुआत यहां से">A Smarter India Starts Here</span>
+        </div>
+
+        <h1 data-en="Your City,<br> Your <span>Connection.</span>"
+            data-hi="आपका शहर,<br> आपका <span>कनेक्शन।</span>">
+            Your City,<br> Your <span>Connection.</span>
+        </h1>
+
+        <p data-en="Discover public services, explore your city and report local problems — all in one place."
+           data-hi="सार्वजनिक सेवाएं खोजें, अपना शहर जानें और स्थानीय समस्याओं की शिकायत करें — सब एक ही जगह।">
+           Discover public services, explore your city and report local problems — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#services" class="primary-btn">
+                Explore Services <span>→</span>
+            </a>
+            <a href="#location" class="secondary-btn">
+                Select Your City
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>28+</h3>
+                <span>States & UTs</span>
+            </div>
+            <div>
+                <h3>2</h3>
+                <span>Smart Modules</span>
+            </div>
+            <div>
+                <h3>1</h3>
+                <span>Digital Platform</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="floating-card glass">
+            <div class="india-icon">🇮🇳</div>
+            <h3>One Platform</h3>
+            <p>Connecting India Digitally</p>
+            <div class="mini-line"></div>
+            <div class="mini-info">
+                <span>Discover</span>
+                <span>Report</span>
+                <span>Connect</span>
+            </div>
+        </div>
+
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="hero-symbol">N</div>
+    </div>
+</section>
+
+<!-- LOCATION SECTION -->
+<section class="location-section glass" id="location">
+    <div class="section-heading">
+        <span class="small-label">YOUR LOCATION</span>
+        <h2>Find Your <span>City</span></h2>
+        <p>Select your location to explore relevant services.</p>
+    </div>
+
+    <div class="location-fields">
+        <div class="field">
+            <label>State / राज्य</label>
+            <select id="state">
+                <option value="">Select State</option>
+                <option>Uttar Pradesh</option>
+                <option>Bihar</option>
+                <option>Delhi</option>
+                <option>Rajasthan</option>
+                <option>Madhya Pradesh</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>District / जिला</label>
+            <select id="district" disabled>
+                <option value="">Select District</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>City / शहर</label>
+            <select id="city" disabled>
+                <option value="">Select City</option>
+            </select>
+        </div>
+
+        <button class="search-btn" id="locationBtn">Explore →</button>
+    </div>
+    <p class="location-note">Location demo: Initial sample locations only. Full India database will be added later.</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+    <div class="section-heading">
+        <span class="small-label">WHAT WE OFFER</span>
+        <h2>Explore <span>NagarSetu</span></h2>
+        <p>Everything your city needs, connected in one platform.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card glass">
+            <div class="service-icon blue">🏙️</div>
+            <span class="card-number">01 / NAGARMITRA</span>
+            <h3>NagarMitra</h3>
+            <p>Report local issues and track your complaints with ease.</p>
+            <a href="#">Explore NagarMitra <span>→</span></a>
+        </div>
+
+        <div class="service-card glass">
+            <div class="service-icon purple">🔎</div>
+            <span class="card-number">02 / KHOJ</span>
+            <h3>Khoj</h3>
+            <p>Discover hospitals, schools, public facilities and useful places.</p>
+            <a href="#">Explore Khoj <span>→</span></a>
+        </div>
+
+        <div class="service-card glass">
+            <div class="service-icon cyan">🤖</div>
+            <span class="card-number">03 / SMART HELP</span>
+            <h3>Smart Assistant</h3>
+            <p>Get useful guidance and find information through smart search.</p>
+            <a href="#">Discover More <span>→</span></a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section glass" id="about">
+    <div>
+        <span class="small-label">ABOUT NAGARSETU</span>
+        <h2>Bringing India<br>Closer Through <span>Technology.</span></h2>
+    </div>
+    <p>NagarSetu is a digital platform concept designed to connect citizens with public information, local services and civic assistance through one accessible website.</p>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <a href="/" class="logo">
+        <span class="logo-icon">N</span>
+        Nagar<span class="logo-light">Setu</span>
+    </a>
+    <p>Discover India. Find Solutions. Connect Better.</p>
+    <span>© 2026 NagarSetu. All Rights Reserved.</span>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

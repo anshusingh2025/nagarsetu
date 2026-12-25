@@ -1,0 +1,270 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(rgba(12,10,30,.84), rgba(12,10,30,.90)),
+        url("{% static 'images/city-bg.jpg' %}") center/cover fixed;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 7%;
+    background: rgba(15,12,35,.78);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d8b4fe;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+nav a:hover {
+    color: #d8b4fe;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    color: #e9d5ff;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #ddd6fe;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+h2 {
+    color: #d8b4fe;
+    margin-bottom: 22px;
+}
+
+.info-item {
+    margin-bottom: 25px;
+}
+
+.info-item h3 {
+    color: #e9d5ff;
+    margin-bottom: 7px;
+}
+
+.info-item p {
+    color: #eee8ff;
+    line-height: 1.7;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #eee8ff;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(15,12,35,.65);
+    color: white;
+}
+
+input:focus, textarea:focus {
+    border-color: #c084fc;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#9333ea,#6d28d9);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(10,8,25,.8);
+    color: #d8b4fe;
+}
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">✦ NagarSetu</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/discovery/">Discovery</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>📞 Contact NagarSetu</h1>
+        <p>We value your feedback and suggestions.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <section class="card">
+            <h2>Get In Touch</h2>
+
+            <div class="info-item">
+                <h3>🏙️ Platform</h3>
+                <p>NagarSetu – Smart City Services Platform</p>
+            </div>
+
+            <div class="info-item">
+                <h3>📍 Location</h3>
+                <p>Uttar Pradesh, India</p>
+            </div>
+
+            <div class="info-item">
+                <h3>💬 Support</h3>
+                <p>For civic complaints and service information, explore our platform.</p>
+            </div>
+
+            <div class="info-item">
+                <h3>🌐 Website</h3>
+                <p>NagarSetu Online Portal</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>✉️ Send Us a Message</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject"
+                       placeholder="Enter subject" required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message"
+                          placeholder="Write your message..." required></textarea>
+                          {% if success %}
+    <p class="success-message">{{ success }}</p>
+{% endif %}
+
+{% if error %}
+    <p class="error-message">{{ error }}</p>
+{% endif %}
+
+                <button type="submit">Send Message →</button>
+            </form>
+        </section>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 NagarSetu | Smart City Services Platform
+</footer>
+
+</body>
+</html>

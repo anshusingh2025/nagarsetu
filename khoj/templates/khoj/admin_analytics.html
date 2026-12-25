@@ -1,0 +1,591 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHOJ | Advanced Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+    background: #25252c;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(20,20,27,.72),rgba(20,20,27,.82)),
+        url("{% static 'images/images-bg.png' %}") center/cover fixed;
+    filter: grayscale(100%);
+}
+
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #e5d5ff;
+    font-size: 30px;
+}
+
+.back {
+    text-decoration: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.subtitle {
+    color: #c9c5d0;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card, .chart-card {
+    min-width: 0;
+    background: rgba(210,210,225,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 23px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.card h3 {
+    color: #d8c7f4;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.card h2 {
+    font-size: 32px;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.chart-card {
+    overflow: hidden;
+}
+
+.chart-card h2 {
+    color: #e6d6ff;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.chart-box {
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+    position: relative;
+}
+
+.chart-box canvas {
+    max-width: 100% !important;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    color: #e6d6ff;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+th {
+    color: #d8c7f4;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #d5cde0;
+}
+
+.export-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.export-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(70,70,80,0.75);
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.export-btn:hover {
+    transform: translateY(-4px);
+    background: #6c5b7b;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.pdf-btn {
+    border-left: 4px solid #d87979;
+}
+
+.excel-btn {
+    border-left: 4px solid #65b98a;
+}
+
+/* TABLET */
+@media(max-width:850px) {
+    body {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chart-box {
+        height: 280px;
+    }
+}
+
+/* MOBILE */
+@media(max-width:500px) {
+
+    body {
+        padding: 15px 12px;
+        background-attachment: scroll;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .back {
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px 10px;
+        border-radius: 16px;
+    }
+
+    .card h3 {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+
+    .charts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .chart-card {
+        padding: 16px 12px;
+        border-radius: 17px;
+        width: 100%;
+    }
+
+    .chart-card h2 {
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .chart-box {
+        width: 100%;
+        height: 230px;
+        min-width: 0;
+    }
+
+    .export-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .export-btn {
+        width: 190px;
+        text-align: center;
+        padding: 12px 10px;
+    }
+
+    .section-title {
+        font-size: 19px;
+    }
+
+    table {
+        min-width: 360px;
+    }
+
+    th, td {
+        padding: 11px;
+        font-size: 13px;
+    }
+
+    .footer {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+    <h1>✦ KHOJ ANALYTICS</h1>
+    <a href="{% url 'khoj_admin_dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div class="export-buttons">
+    <a href="{% url 'export_khoj_pdf' %}" class="export-btn pdf-btn">
+        📄 Download PDF
+    </a>
+
+    <a href="{% url 'export_khoj_excel' %}" class="export-btn excel-btn">
+        📊 Download Excel
+    </a>
+</div>
+
+<p class="subtitle">
+    Smart Lost & Found Management | Advanced Statistics
+</p>
+
+<div class="stats">
+
+    <div class="card">
+        <h3>📦 Total Items</h3>
+        <h2>{{ total_items }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🎒 Lost Items</h3>
+        <h2>{{ total_lost }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🟢 Found Items</h3>
+        <h2>{{ total_found }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Pending Items</h3>
+        <h2>{{ pending }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>✓ Approved Items</h3>
+        <h2>{{ approved }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🏷️ Claimed Items</h3>
+        <h2>{{ claimed }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>🔒 Closed Items</h3>
+        <h2>{{ closed }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>📋 Total Claims</h3>
+        <h2>{{ total_claims }}</h2>
+    </div>
+
+</div>
+
+<div class="charts">
+
+    <div class="chart-card">
+        <h2>📊 Lost vs Found Items</h2>
+        <div class="chart-box">
+            <canvas id="lostFoundChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>📈 Item Status Overview</h2>
+        <div class="chart-box">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>📅 Monthly Reports</h2>
+        <div class="chart-box">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>📂 Category Statistics</h2>
+        <div class="chart-box">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<h2 class="section-title">📋 Claim Statistics</h2>
+
+<div class="chart-card table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Claim Status</th>
+            <th>Total Claims</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Pending</td><td>{{ pending_claims }}</td></tr>
+        <tr><td>Approved</td><td>{{ approved_claims }}</td></tr>
+        <tr><td>Rejected</td><td>{{ rejected_claims }}</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="footer">
+    ✦ KHOJ | Lost & Found Management System
+    <br>Find • Return • Reconnect 💜
+</div>
+
+</div>
+
+{{ category_stats|json_script:"category-data" }}
+{{ monthly_stats|json_script:"monthly-data" }}
+
+<script>
+Chart.defaults.color = "#eee";
+Chart.defaults.font.family = "Segoe UI";
+
+const isMobile = window.matchMedia("(max-width: 500px)").matches;
+
+const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+        duration: 500
+    }
+};
+
+const lost = Number("{{ total_lost|default:0 }}");
+const found = Number("{{ total_found|default:0 }}");
+
+new Chart(document.getElementById("lostFoundChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Lost", "Found"],
+        datasets: [{
+            data: [lost, found],
+            backgroundColor: ["#a78bd0", "#aeb8c5"],
+            borderColor: "rgba(255,255,255,.3)",
+            borderWidth: 1
+        }]
+    },
+    options: {
+        ...commonOptions,
+        cutout: isMobile ? "55%" : "60%",
+        plugins: {
+            legend: {
+                position: isMobile ? "bottom" : "top"
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById("statusChart"), {
+    type: "bar",
+    data: {
+        labels: ["Pending", "Approved", "Claimed", "Closed"],
+        datasets: [{
+            label: "Items",
+            data: [
+                Number("{{ pending|default:0 }}"),
+                Number("{{ approved|default:0 }}"),
+                Number("{{ claimed|default:0 }}"),
+                Number("{{ closed|default:0 }}")
+            ],
+            backgroundColor: ["#aeb8c5","#a78bd0","#8e9eae","#777780"],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        ...commonOptions,
+        plugins: {
+            legend: {
+                position: "top"
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { precision: 0 }
+            },
+            x: {
+                ticks: {
+                    maxRotation: 0,
+                    autoSkip: true
+                }
+            }
+        }
+    }
+});
+
+const monthly = JSON.parse(
+    document.getElementById("monthly-data").textContent
+);
+
+new Chart(document.getElementById("monthlyChart"), {
+    type: "line",
+    data: {
+        labels: monthly.map(x =>
+            new Date(x.month).toLocaleDateString("en-IN", {
+                month: "short",
+                year: "numeric"
+            })
+        ),
+        datasets: [{
+            label: "Reports",
+            data: monthly.map(x => x.total),
+            borderColor: "#c6a4f2",
+            backgroundColor: "rgba(198,164,242,.2)",
+            fill: true,
+            tension: .35
+        }]
+    },
+    options: {
+        ...commonOptions,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { precision: 0 }
+            }
+        }
+    }
+});
+
+const categories = JSON.parse(
+    document.getElementById("category-data").textContent
+);
+
+new Chart(document.getElementById("categoryChart"), {
+    type: "pie",
+    data: {
+        labels: categories.map(x => x.category),
+        datasets: [{
+            data: categories.map(x => x.total),
+            backgroundColor: [
+                "#a78bd0","#aeb8c5","#858b9a",
+                "#c6a4f2","#697386","#d2c5e8"
+            ]
+        }]
+    },
+    options: {
+        ...commonOptions,
+        plugins: {
+            legend: {
+                position: isMobile ? "bottom" : "top"
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

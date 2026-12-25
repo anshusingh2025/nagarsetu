@@ -1,0 +1,769 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NagarSetu - User Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background-image:
+        linear-gradient(rgba(5,15,40,.45), rgba(10,20,55,.60)),
+        url("/static/images/city-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    position: relative;
+    z-index: 1001;
+    display: flex;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #65e6ff;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+}
+
+.logout {
+    padding: 9px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.welcome {
+    padding: 30px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.2);
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #dceaff;
+}
+
+.section-title {
+    margin: 28px 0 18px;
+    font-size: 22px;
+}
+
+.location-box {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    color: #18304b;
+    background: white;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    min-height: 165px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.22);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.21);
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #dceaff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #dceaff;
+}
+
+@media(max-width:750px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .location-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* GLASS NOTIFICATION */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-btn {
+    position: relative;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 14px;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    background: rgba(255,255,255,.16);
+    backdrop-filter: blur(15px);
+    transition: .3s;
+}
+
+.notification-btn:hover {
+    background: rgba(255,255,255,.28);
+    transform: translateY(-2px);
+}
+
+.notification-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 19px;
+    height: 19px;
+    padding: 2px 5px;
+    border-radius: 20px;
+    background: #ff4d8d;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 320px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 18px;
+    background: rgba(255,255,255,.17);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    z-index: 1000;
+}
+
+.notification-panel.show {
+    display: block;
+}
+
+.notification-panel h3 {
+    margin-bottom: 13px;
+    font-size: 17px;
+}
+
+.notification-item {
+    padding: 12px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.16);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notification-item.unread {
+    background: rgba(190,160,255,.22);
+    border-left: 3px solid #e0b8ff;
+}
+
+.notification-item small {
+    display: block;
+    margin-top: 6px;
+    color: #e0eaff;
+}
+
+.no-notifications {
+    color: #e0eaff;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+@media(max-width:500px) {
+
+/* PROFESSIONAL GLASS NOTIFICATION PANEL */
+
+.notification-wrapper {
+    position: relative;
+    z-index: 1005;
+}
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 58px;
+    right: 0;
+    width: 350px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 18px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,.19);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 15px 40px rgba(0,0,0,.28);
+
+    z-index: 1006;
+}
+
+.notification-panel.show {
+    display: block;
+    animation: notificationOpen .3s ease;
+}
+
+@keyframes notificationOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notification-panel h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.notification-item {
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.22);
+    transition: .3s;
+}
+
+.notification-item:hover {
+    background: rgba(255,255,255,.25);
+    transform: translateY(-2px);
+}
+
+.notification-item.unread {
+    border-left: 4px solid #d9a7ff;
+    background: rgba(190,150,255,.22);
+}
+
+@media(max-width:500px) {
+    .notification-panel {
+        width: min(320px, 88vw);
+        right: -65px;
+        max-height: 350px;
+    }
+}
+
+
+    .nav-right {
+        gap: 10px;
+    }
+}
+
+
+@media(max-width:500px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+}
+.save-btn {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,198,255,.4);
+}
+
+.read-all-btn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 10px;
+    background: rgba(180,150,255,.25);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.read-all-btn:hover {
+    background: rgba(180,150,255,.45);
+}
+
+.notification-message {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.notification-message small {
+    display: block;
+    margin-top: 6px;
+    color: #e0eaff;
+}
+
+.delete-notification {
+    margin-top: 9px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255,120,140,.4);
+    border-radius: 9px;
+    background: rgba(255,70,100,.17);
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.delete-notification:hover {
+    background: rgba(255,70,100,.4);
+}
+body.notifications-open .container {
+    margin-top: 230px;
+    transition: margin-top .3s ease;
+}
+
+.container {
+    transition: margin-top .3s ease;
+}
+body.notifications-open .container {
+    margin-top: 250px;
+}
+
+body.notifications-open .welcome {
+    position: relative;
+    z-index: 1;
+    padding: 35px;
+}
+
+.notification-wrapper {
+    z-index: 1005;
+}
+
+.notification-panel {
+    z-index: 1006;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Nagar<span>Setu</span></div>
+
+
+<div class="nav-right">
+    <span>{{ request.user.username }}</span>
+
+    <div class="notification-wrapper">
+        <button type="button" class="notification-btn"
+                onclick="toggleNotifications()" title="Notifications">
+            🔔
+
+            {% if unread_count > 0 %}
+            <span class="notification-count">{{ unread_count }}</span>
+            {% endif %}
+        </button>
+</div>
+
+<div class="notification-panel" id="notificationPanel">
+
+    <h3>🔔 Notifications</h3>
+
+    {% if unread_count > 0 %}
+    <form method="POST" action="{% url 'mark_all_notifications_read' %}">
+        {% csrf_token %}
+        <button type="submit" class="read-all-btn">
+            ✓ Mark All as Read
+        </button>
+    </form>
+    {% endif %}
+
+    {% for notification in notifications %}
+
+    <div class="notification-item {% if not notification.is_read %}unread{% endif %}">
+
+        <form method="POST"
+              action="{% url 'mark_notification_read' notification.id %}">
+            {% csrf_token %}
+
+            <button type="submit" class="notification-message">
+                {{ notification.message }}
+
+                <small>
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+                {% if notification.is_read %}
+                    <small>✓ Read</small>
+                {% else %}
+                    <small>● Unread - Click to read</small>
+                {% endif %}
+            </button>
+        </form>
+
+        <form method="POST"
+              action="{% url 'delete_notification' notification.id %}"
+              onsubmit="return confirm('Delete this notification?');">
+            {% csrf_token %}
+            <button type="submit" class="delete-notification">
+                🗑 Delete
+            </button>
+        </form>
+
+    </div>
+
+    {% empty %}
+        <p class="no-notifications">No notifications yet.</p>
+    {% endfor %}
+
+</div>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</div>
+
+</nav>
+
+<div class="container">
+
+    <section class="welcome">
+        <h1>Welcome, {{ request.user.first_name|default:request.user.username }}! 👋</h1>
+        <p>Your city, your services, your connection — Welcome to NagarSetu.</p>
+    </section>
+
+
+<h2 class="section-title">📍 Select Your Location</h2>
+
+<form method="POST" action="{% url 'save_location' %}">
+    {% csrf_token %}
+
+    <section class="location-box">
+
+        <select id="state" name="state" required>
+            <option value="">Select State</option>
+            <option>Uttar Pradesh</option>
+            <option>Delhi</option>
+            <option>Bihar</option>
+            <option>Madhya Pradesh</option>
+            <option>Rajasthan</option>
+        </select>
+
+        <select id="district" name="district" required>
+            <option value="">Select District</option>
+        </select>
+
+        <select id="city" name="city" required>
+            <option value="">Select City</option>
+        </select>
+
+        <button type="submit" class="save-btn">
+            💾 Save My Location
+        </button>
+
+    </section>
+</form>
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="success-message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+{% if profile.state and profile.district and profile.city %}
+    <div class="saved-location">
+        <h3>📍 Your Saved Location</h3>
+        <p>{{ profile.city }}, {{ profile.district }}, {{ profile.state }}</p>
+    </div>
+{% endif %}
+
+{% if messages %}
+    {% for message in messages %}
+        <p class="success-message">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+
+
+
+    <h2 class="section-title">Explore NagarSetu</h2>
+
+    <section class="cards">
+
+      <div class="card" onclick="window.location.href='{% url 'government_services' %}'" style="cursor:pointer;">
+            <div class="icon">🏛️</div>
+            <h3>Government Services</h3>
+            <p>Explore government services and useful public information.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='{% url 'healthcare' %}'" style="cursor:pointer;">
+            <div class="icon">🏥</div>
+            <h3>Healthcare</h3>
+            <p>Discover hospitals, clinics and healthcare facilities.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='{% url 'education' %}'" style="cursor:pointer;">
+            <div class="icon">🎓</div>
+            <h3>Education</h3>
+            <p>Find schools, colleges and educational resources.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='{% url 'emergency' %}'" style="cursor:pointer;">
+            <div class="icon">🚨</div>
+            <h3>Emergency Services</h3>
+            <p>Find important emergency contact information.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='{% url 'businesses' %}'" style="cursor:pointer;">
+            <div class="icon">🛍️</div>
+            <h3>Local Businesses</h3>
+            <p>Explore shops, markets and local businesses.</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='{% url 'complaints' %}'" style="cursor:pointer;">
+    <div class="icon">📢</div>
+    <h3>Complaints & Suggestions</h3>
+    <p>Share feedback and suggestions for your locality.</p>
+</div>
+<div class="card" onclick="window.location.href='{% url 'my_complaints' %}'" style="cursor:pointer;">
+    <div class="icon">📋</div>
+    <h3>My Complaints</h3>
+    <p>Track your complaints and check their current status.</p>
+</div>
+
+
+<div class="card" onclick="window.location.href='{% url 'track_complaint' %}'" style="cursor:pointer;">
+    <div class="icon">🔎</div>
+    <h3>Track Complaint</h3>
+    <p>Enter your Complaint ID and check your complaint progress.</p>
+</div>
+
+
+    </section>
+
+</div>
+
+<footer class="footer">
+    © 2026 NagarSetu | Connecting People, Places & Services
+</footer>
+
+
+<script>
+const locations = {
+    "Uttar Pradesh": {
+        "Varanasi": ["Varanasi", "Ramnagar"],
+        "Ghazipur": ["Ghazipur", "Zamania", "Saidpur"],
+        "Lucknow": ["Lucknow", "Mohanlalganj"],
+        "Prayagraj": ["Prayagraj", "Phulpur"]
+    },
+    "Delhi": {
+        "New Delhi": ["New Delhi", "Dwarka"],
+        "North Delhi": ["Civil Lines", "Rohini"]
+    },
+    "Bihar": {
+        "Patna": ["Patna", "Danapur"],
+        "Gaya": ["Gaya", "Bodh Gaya"]
+    },
+    "Madhya Pradesh": {
+        "Bhopal": ["Bhopal", "Berasia"],
+        "Indore": ["Indore", "Mhow"]
+    },
+    "Rajasthan": {
+        "Jaipur": ["Jaipur", "Amer"],
+        "Jodhpur": ["Jodhpur", "Osian"]
+    }
+};
+
+const stateSelect = document.getElementById("state");
+const districtSelect = document.getElementById("district");
+const citySelect = document.getElementById("city");
+
+// State change
+stateSelect.addEventListener("change", function() {
+
+    districtSelect.innerHTML = '<option value="">Select District</option>';
+    citySelect.innerHTML = '<option value="">Select City</option>';
+
+    const districts = locations[this.value] || {};
+
+    Object.keys(districts).forEach(function(district) {
+        districtSelect.add(new Option(district, district));
+    });
+});
+
+// District change
+districtSelect.addEventListener("change", function() {
+
+    citySelect.innerHTML = '<option value="">Select City</option>';
+
+    const cities = locations[stateSelect.value]?.[this.value] || [];
+
+    cities.forEach(function(city) {
+        citySelect.add(new Option(city, city));
+    });
+});
+
+// Load previously saved location
+const savedState = "{{ profile.state|escapejs }}";
+const savedDistrict = "{{ profile.district|escapejs }}";
+const savedCity = "{{ profile.city|escapejs }}";
+
+if (savedState) {
+    stateSelect.value = savedState;
+    stateSelect.dispatchEvent(new Event("change"));
+
+    districtSelect.value = savedDistrict;
+    districtSelect.dispatchEvent(new Event("change"));
+
+    citySelect.value = savedCity;
+}
+
+
+function toggleNotifications() {
+    const panel = document.getElementById("notificationPanel");
+
+    panel.classList.toggle("show");
+    document.body.classList.toggle("notifications-open",
+        panel.classList.contains("show"));
+}
+
+document.addEventListener("click", function(event) {
+    const wrapper = document.querySelector(".notification-wrapper");
+    const panel = document.getElementById("notificationPanel");
+
+    if (wrapper && !wrapper.contains(event.target)) {
+        panel.classList.remove("show");
+        document.body.classList.remove("notifications-open");
+    }
+});
+
+
+// Dropdown ke bahar click karne par close hoga
+document.addEventListener("click", function(event) {
+    const wrapper = document.querySelector(".notification-wrapper");
+    const panel = document.getElementById("notificationPanel");
+
+    if (wrapper && !wrapper.contains(event.target)) {
+        panel.classList.remove("show");
+    }
+});
+
+</script>
+
+</body>
+</html>

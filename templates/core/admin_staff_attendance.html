@@ -1,0 +1,284 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Attendance | NagarSetu</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:white;
+    padding:25px;
+    background:#25233b;
+    position:relative;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      linear-gradient(120deg,rgba(22,17,42,.72),rgba(55,35,75,.48)),
+      url("{% static 'images/city-bg.jpg' %}") center/cover no-repeat;
+}
+
+.container { max-width:1250px; margin:auto; }
+
+.glass {
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.27);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,.22);
+}
+
+.navbar {
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.navbar h2 { color:#f0dcff; }
+
+.navbar a,.btn {
+    display:inline-block;
+    padding:11px 18px;
+    color:white;
+    text-decoration:none;
+    border:0;
+    border-radius:10px;
+    background:linear-gradient(135deg,#a855f7,#6478ed);
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.heading { text-align:center; margin:35px 0 25px; }
+.heading h1 { font-size:32px; margin-bottom:10px; }
+.heading p { color:#e2d9f3; }
+
+.messages { margin:20px 0; }
+.message {
+    padding:13px 18px;
+    margin-bottom:10px;
+    border-radius:12px;
+    background:rgba(100,220,160,.2);
+    border:1px solid rgba(150,255,190,.4);
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat { padding:23px; text-align:center; }
+.stat h3 { font-size:15px; color:#e9dcff; margin-bottom:14px; }
+.stat strong { font-size:35px; }
+.purple { color:#e0b4ff; }
+.green { color:#9af0c1; }
+.red { color:#ffb0c0; }
+.blue { color:#a9d3ff; }
+
+.section { padding:25px; margin-bottom:25px; }
+.section h2 { margin-bottom:20px; color:#f0dcff; }
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:16px;
+    align-items:end;
+}
+
+label { display:block; margin-bottom:8px; color:#f0e7ff; }
+
+input,select,textarea {
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.16);
+    color:white;
+    outline:none;
+}
+
+select option { color:#222; }
+input::placeholder,textarea::placeholder { color:#e4dced; }
+
+.table-wrap { overflow-x:auto; }
+
+table { width:100%; border-collapse:collapse; min-width:650px; }
+th,td {
+    padding:15px 12px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,.16);
+}
+th { color:#e6c9ff; }
+td { color:#f6f0ff; }
+
+.status {
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    background:rgba(255,255,255,.15);
+}
+
+footer { text-align:center; padding:20px; color:#e0d5ef; }
+
+@media(max-width:600px) {
+    body { padding:12px; }
+    .heading h1 { font-size:25px; }
+    .section { padding:17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <nav class="glass navbar">
+        <h2>🏙️ NagarSetu</h2>
+        <a href="{% url 'admin_staff_management' %}">← Staff Management</a>
+
+        <a href="{% url 'admin_staff_attendance_history' %}"
+   style="
+       display:inline-block;
+       padding:11px 20px;
+       border-radius:10px;
+       background:linear-gradient(135deg,#a855f7,#4777ff);
+       color:white;
+       text-decoration:none;
+       font-weight:bold;
+   ">
+    📊 Attendance History
+</a>
+
+
+    </nav>
+
+    <header class="heading">
+        <h1>📅 Staff Attendance Management</h1>
+        <p>Monitor and manage department staff attendance</p>
+        <p style="margin-top:10px;">Today: {{ today|date:"d M Y" }}</p>
+    </header>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="stats">
+        <div class="glass stat">
+            <h3>Total Staff</h3>
+            <strong class="purple">{{ total_staff }}</strong>
+        </div>
+        <div class="glass stat">
+            <h3>Present Today</h3>
+            <strong class="green">{{ present }}</strong>
+        </div>
+        <div class="glass stat">
+            <h3>Absent Today</h3>
+            <strong class="red">{{ absent }}</strong>
+        </div>
+        <div class="glass stat">
+            <h3>On Leave</h3>
+            <strong class="blue">{{ on_leave }}</strong>
+        </div>
+    </div>
+
+    <section class="glass section">
+        <h2>✍️ Mark Staff Attendance</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Staff</label>
+                    <select name="staff_id" required>
+                        <option value="">Choose Staff</option>
+                        {% for staff in staff_members %}
+                        <option value="{{ staff.id }}">
+                            {{ staff.user.username }} — {{ staff.department.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Attendance Status</label>
+                    <select name="status" required>
+                        <option value="">Choose Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">Leave</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Remarks</label>
+                    <input type="text" name="remarks" placeholder="Optional remarks">
+                </div>
+
+                <div>
+                    <button class="btn" type="submit">Save Attendance</button>
+                </div>
+
+            </div>
+        </form>
+    </section>
+
+    <section class="glass section">
+        <h2>📋 Today's Attendance Records</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Staff Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in today_records %}
+                    <tr>
+                        <td>{{ record.staff.user.username }}</td>
+                        <td>{{ record.staff.department.name }}</td>
+                        <td>{{ record.date|date:"d M Y" }}</td>
+                        <td><span class="status">{{ record.status }}</span></td>
+                        <td>{{ record.remarks|default:"—" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">No attendance records added today.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <footer>© 2026 NagarSetu | Smart City Governance Portal</footer>
+
+</div>
+</body>
+</html>

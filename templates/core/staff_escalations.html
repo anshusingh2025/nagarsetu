@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Escalations | NagarSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 7%;
+    color: white;
+    background:
+        linear-gradient(120deg, rgba(20,23,30,.91), rgba(55,48,75,.78)),
+        url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+}
+
+.header p {
+    color: #d4d0df;
+    margin-top: 8px;
+}
+
+.back {
+    text-decoration: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    backdrop-filter: blur(15px);
+}
+
+.card {
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    color: #e4d4ff;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 15px;
+}
+
+.detail {
+    padding: 15px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+}
+
+.detail p {
+    color: #c9c4d4;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.detail h4 {
+    overflow-wrap: anywhere;
+}
+
+.reason {
+    margin-top: 18px;
+    padding: 16px;
+    background: rgba(255,255,255,.09);
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    background: #f1edf8;
+    color: #292334;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#8c69b9,#c2a6e7);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,.3);
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.messages {
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 13px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.17);
+}
+
+.empty {
+    text-align: center;
+    padding: 55px 20px;
+    background: rgba(255,255,255,.13);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #ccc;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 20px 13px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>🚨 Staff Escalation Center</h1>
+            <p>Manage your assigned complaint escalations.</p>
+        </div>
+
+        <a href="{% url 'staff_dashboard' %}" class="back">
+            ← Staff Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for escalation in escalations %}
+
+    <div class="card">
+
+        <h2>{{ escalation.complaint.title }}</h2>
+
+        <p style="margin-bottom:15px;">
+            Current Escalation:
+            <span class="status">{{ escalation.status }}</span>
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <p>Complaint ID</p>
+                <h4>{{ escalation.complaint.complaint_id }}</h4>
+            </div>
+
+            <div class="detail">
+                <p>Category</p>
+                <h4>{{ escalation.complaint.category }}</h4>
+            </div>
+
+            <div class="detail">
+                <p>Location</p>
+                <h4>{{ escalation.complaint.location }}</h4>
+            </div>
+
+            <div class="detail">
+                <p>Escalated By</p>
+                <h4>{{ escalation.escalated_by.username }}</h4>
+            </div>
+
+            <div class="detail">
+                <p>Escalated On</p>
+                <h4>{{ escalation.created_at|date:"d M Y, h:i A" }}</h4>
+            </div>
+
+        </div>
+
+        <div class="reason">
+            <strong>Escalation Reason:</strong>
+            <p>{{ escalation.reason }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="escalation_id"
+                   value="{{ escalation.id }}">
+
+            <label>Update Escalation Status</label>
+
+            <select name="status" required>
+                <option value="In Review"
+                    {% if escalation.status == 'In Review' %}selected{% endif %}>
+                    In Review
+                </option>
+
+                <option value="Resolved"
+                    {% if escalation.status == 'Resolved' %}selected{% endif %}>
+                    Resolved
+                </option>
+            </select>
+
+            <button type="submit">
+                Update Escalation →
+            </button>
+        </form>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty">
+        <h2>📭 No Assigned Escalations</h2>
+        <p>No complaint escalations have been assigned to you yet.</p>
+    </div>
+
+    {% endfor %}
+
+    <div class="footer">
+        © 2026 NagarSetu | Smart City • Smart Governance
+    </div>
+
+</div>
+</body>
+</html>
