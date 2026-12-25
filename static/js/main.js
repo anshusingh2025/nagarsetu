@@ -78,16 +78,94 @@ districtSelect.addEventListener("change", function () {
     fillDropdown(citySelect, cities, "Select City");
 });
 
+// Modern NagarSetu Location Notification
+
+function showLocationToast(message, isError = false) {
+    const oldToast = document.getElementById("locationToast");
+
+    if (oldToast) {
+        oldToast.remove();
+    }
+
+    const toast = document.createElement("div");
+    toast.id = "locationToast";
+
+    toast.style.cssText = `
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        z-index: 99999;
+        max-width: 340px;
+        width: calc(100% - 50px);
+        padding: 20px;
+        border-radius: 16px;
+        background: rgba(20, 25, 40, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.2);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+        color: white;
+        font-family: Arial, sans-serif;
+        animation: locationToastIn 0.35s ease;
+    `;
+
+    const heading = document.createElement("div");
+    heading.textContent = isError
+        ? "⚠ Please select your location"
+        : "✓ Location Selected";
+
+    heading.style.cssText = `
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: ${isError ? "#ffb86b" : "#75e6b1"};
+    `;
+
+    const detail = document.createElement("div");
+    detail.textContent = message;
+    detail.style.cssText = `
+        font-size: 14px;
+        line-height: 1.8;
+        color: #eeeeee;
+    `;
+
+    toast.appendChild(heading);
+    toast.appendChild(detail);
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.transition = "opacity 0.4s ease";
+        toast.style.opacity = "0";
+
+        setTimeout(() => toast.remove(), 400);
+    }, 3500);
+}
+
+const toastAnimation = document.createElement("style");
+toastAnimation.textContent = `
+    @keyframes locationToastIn {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+`;
+
+document.head.appendChild(toastAnimation);
+
 document.getElementById("locationBtn").addEventListener("click", function () {
     if (!stateSelect.value || !districtSelect.value || !citySelect.value) {
-        alert("Please select State, District and City.");
+        showLocationToast("Please select State, District and City.", true);
         return;
     }
 
-    alert(
-        "Your selected location:\n" +
-        stateSelect.value + "\n" +
-        districtSelect.value + "\n" +
+    showLocationToast(
+        stateSelect.value + " • " +
+        districtSelect.value + " • " +
         citySelect.value
     );
 });
